@@ -9,7 +9,7 @@ describe('knowledge', () => {
     'SAA-C03',
     'CLF-C02',
     'Technical University of Ambato',
-    'Senior Full Stack Developer',
+    'Senior Software Engineer',
     'Falabella Seller Center',
     '<site lang="es">',
     '<cv>'

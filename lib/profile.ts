@@ -1,7 +1,9 @@
 // Periods, titles, summaries and highlights live in messages under About.experience.<id>.
+// A role can list the projects delivered within it; their copy lives under
+// About.experience.<id>.projects.<projectId>.
 export const experience = [
-  // TODO(Daniel): team size, one or two concrete architecture decisions and any
-  // documented outcome would make this entry stronger. Nothing is invented here.
+  // TODO(Daniel): team size and one or two concrete architecture decisions
+  // would make this entry stronger. Nothing is invented here.
   {
     id: 'falabella',
     isCurrent: true,
@@ -12,51 +14,55 @@ export const experience = [
       'Fastify',
       'BFF',
       'Microfrontends',
-      'Design Systems',
-      'i18n'
+      'LLMs',
+      'OpenAI API',
+      'Claude API'
     ]
   },
   {
     id: 'stafi',
     company: 'Stafi 🇺🇸',
-    techs: [
-      'Next.js',
-      'TypeScript',
-      'NestJS',
-      'Clerk',
-      'PostgreSQL',
-      'Vercel',
-      'Microservices'
-    ]
+    techs: ['Next.js', 'TypeScript', 'NestJS', 'Clerk', 'PostgreSQL', 'Vercel']
   },
   {
     id: 'freelance-fullstack',
     company: 'Freelance',
     techs: [
-      'Node.js',
       'n8n',
-      'WordPress',
-      'AWS S3',
-      'CloudFront',
-      'GitHub Actions',
-      'Redis',
-      'MySQL'
+      'LLMs',
+      'Prompt Engineering',
+      'Node.js',
+      'WhatsApp API',
+      'Google Sheets'
     ],
-    // A project delivered within this engagement, not a separate employer.
-    project: {
-      techs: [
-        'Next.js',
-        'NestJS',
-        'TypeScript',
-        'PostgreSQL',
-        'Kafka',
-        'Auth0',
-        'Kubernetes',
-        'Terraform',
-        'Fireblocks',
-        'Coinbase'
-      ]
-    }
+    // Projects delivered within this engagement, not separate employers.
+    projects: [
+      {
+        id: 'armada',
+        techs: [
+          'Python',
+          'NestJS',
+          'TypeScript',
+          'PostgreSQL',
+          'Kafka',
+          'Elasticsearch',
+          'Auth0',
+          'Kubernetes',
+          'Terraform'
+        ]
+      },
+      {
+        id: 'talleres',
+        techs: [
+          'Python',
+          'Node.js',
+          'NestJS',
+          'PostgreSQL',
+          'Elasticsearch',
+          'REST APIs'
+        ]
+      }
+    ]
   },
   {
     id: 'axle',
@@ -78,30 +84,30 @@ export const experience = [
     techs: [
       'Python',
       'JavaScript',
-      'Angular',
-      'React',
+      'Elasticsearch',
+      'Data Ingestion',
       'Node.js',
-      'Blockchain',
-      'AWS S3',
-      'GitHub Actions',
-      'Data Processing'
+      'Blockchain'
     ]
   },
   {
     id: 'kengisoft',
     company: 'Kengisoft',
-    techs: ['Angular', 'Node.js', 'Spring Boot', 'WordPress', 'SQL']
+    techs: ['Node.js', 'Angular', 'Spring Boot', 'SQL']
   },
   {
     id: 'freelance-web',
     company: 'Freelance',
-    techs: [
-      'Java',
-      'Spring Boot',
-      'Angular',
-      'Oracle',
-      'WordPress',
-      'Security Hardening'
+    techs: [],
+    projects: [
+      {
+        id: 'latacunga',
+        techs: ['Java', 'Spring Boot', 'Angular', 'SQL Server', 'Elasticsearch']
+      },
+      {
+        id: 'eeasa',
+        techs: ['Java', 'Spring Boot', 'Angular', 'Oracle']
+      }
     ]
   }
 ] as const;
@@ -138,5 +144,32 @@ export const certifications: Certification[] = [
     credlyUrl: 'https://www.credly.com/badges/37db155a-683c-4195-babe-e6b773d740c9',
     badge: '/certifications/aws-cloud-practitioner.png',
     trackingId: 'aws-cloud-practitioner'
+  }
+];
+
+// Course titles are proper names, so they stay in their original language.
+export type Course = {title: string; issuer: string; year: string};
+
+export const courses: Course[] = [
+  {
+    title: 'Master AI Spec-Driven Development with BMAD Method',
+    issuer: 'Udemy',
+    year: '2026'
+  },
+  {
+    title: 'Nest: Scalable Backend Development with Node',
+    issuer: 'Udemy',
+    year: '2025'
+  },
+  {title: 'AWS Master Class', issuer: 'Academia X', year: '2025'},
+  {
+    title: 'Management Skills in Healthy and Sustainable Organizations',
+    issuer: 'Universidad Politécnica de Valencia',
+    year: '2023'
+  },
+  {
+    title: 'Master Spring Boot 3 & Spring Framework 6 with Java',
+    issuer: 'Udemy',
+    year: '2023'
   }
 ];

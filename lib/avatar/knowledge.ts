@@ -13,12 +13,15 @@ export const SITE_KEYS: readonly string[] = [
   'Home.roles',
   'Home.intro',
   'About.headline',
+  'About.focus',
   'About.location',
   'About.stats',
   'About.bio',
   'About.featured.items',
   'About.experience',
   'About.skills',
+  'About.education',
+  'About.languages',
   'Projects.items',
   'Contact.intro',
   'Contact.location',
@@ -90,8 +93,10 @@ function profileDataBlock(sources: KnowledgeSources) {
     const parts = [`company=${entry.company}`];
     if ('isCurrent' in entry && entry.isCurrent) parts.push('current=yes');
     parts.push(`techs=${entry.techs.join(', ')}`);
-    if ('project' in entry && entry.project) {
-      parts.push(`project_techs=${entry.project.techs.join(', ')}`);
+    if ('projects' in entry) {
+      for (const project of entry.projects) {
+        parts.push(`project_${project.id}_techs=${project.techs.join(', ')}`);
+      }
     }
     lines.push(`experience ${entry.id}: ${parts.join('; ')}`);
   }

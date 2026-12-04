@@ -42,11 +42,13 @@ export const projects: Project[] = [
       'mfa-settings.png'
     ]),
     techs: [
-      'Next.js',
+      'Python',
       'NestJS',
       'TypeScript',
       'PostgreSQL',
+      'Elasticsearch',
       'Kafka',
+      'Next.js',
       'Auth0',
       'Kubernetes',
       'Terraform'
@@ -147,7 +149,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'portfolio-v2',
-    techs: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    techs: ['Next.js', 'TypeScript', 'Claude API', 'Tailwind CSS', 'Vercel'],
     liveUrl: '#',
     githubUrl: 'https://github.com/DanielTapia-dev/portafolio-2026',
     featured: false

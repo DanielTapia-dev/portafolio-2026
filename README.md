@@ -1,6 +1,6 @@
 # Daniel Tapia — Portfolio
 
-Personal portfolio of Daniel Tapia, Full Stack Developer. It presents my experience, featured projects with screenshot galleries, and a contact form, in English and Spanish.
+Personal portfolio of Daniel Tapia, Senior Software Engineer (Python, AI Engineering, Cloud). It presents my experience, featured projects with screenshot galleries, and a contact form, in English and Spanish.
 
 **Live site:** https://daniel-portfolio-v2-lovat.vercel.app
 

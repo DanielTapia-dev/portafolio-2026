@@ -3,17 +3,17 @@
 import {useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {
+  BrainCircuit,
   Check,
   CheckCircle2,
   Cloud,
   Code2,
   Copy,
-  Database,
   Loader2,
   Mail,
   MapPin,
   Send,
-  Users
+  Server
 } from 'lucide-react';
 import {SocialNetworks} from '@/app/components/SocialNetworks';
 import {analyticsAttributes, trackEvent} from '@/lib/analytics/events';
@@ -21,10 +21,10 @@ import {analyticsAttributes, trackEvent} from '@/lib/analytics/events';
 const EMAIL = 'd.tapialopez1@gmail.com';
 
 const helpItems = [
-  {key: 'fullstack', icon: Code2},
-  {key: 'backend', icon: Database},
-  {key: 'leadership', icon: Users},
-  {key: 'cloud', icon: Cloud}
+  {key: 'backend', icon: Server},
+  {key: 'ai', icon: BrainCircuit},
+  {key: 'cloud', icon: Cloud},
+  {key: 'fullstack', icon: Code2}
 ] as const;
 
 const emptyForm = {name: '', email: '', message: ''};

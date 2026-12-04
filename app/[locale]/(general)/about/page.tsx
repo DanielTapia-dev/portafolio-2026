@@ -4,15 +4,21 @@ import Image from 'next/image';
 import {
   ArrowRight,
   BadgeCheck,
+  BookOpen,
+  Bot,
+  Braces,
+  BrainCircuit,
   Cloud,
   Database,
   ExternalLink,
+  FlaskConical,
+  GraduationCap,
+  Languages,
   LayoutTemplate,
   MapPin,
-  Network,
   Server,
-  UserRound,
-  Users
+  Smartphone,
+  UserRound
 } from 'lucide-react';
 import {
   getMessages,
@@ -26,20 +32,26 @@ import SectionNav from '@/app/components/SectionNav';
 import {SocialNetworks} from '@/app/components/SocialNetworks';
 import {Link} from '@/i18n/navigation';
 import {analyticsAttributes} from '@/lib/analytics/events';
-import {certifications, experience} from '@/lib/profile';
+import {certifications, courses, experience} from '@/lib/profile';
 import {projects, type ProjectSlug} from '@/lib/projects';
 import {cn} from '@/lib/utils';
 
 // Items live in messages under About.skills.<category>: `core` lists the skills
-// backed by the experience and projects on this site, `also` the rest.
+// from the CV, `also` other tools that appear in the roles and projects here.
+// The order puts AI, backend and cloud first; `wide` spans both columns.
 const skillCategories = [
-  {category: 'frontend', icon: LayoutTemplate},
+  {category: 'languages', icon: Braces, wide: true},
+  {category: 'ai', icon: BrainCircuit},
+  {category: 'agents', icon: Bot},
   {category: 'backend', icon: Server},
-  {category: 'architecture', icon: Network},
-  {category: 'data', icon: Database},
   {category: 'cloud', icon: Cloud},
-  {category: 'practices', icon: Users}
+  {category: 'data', icon: Database},
+  {category: 'frontend', icon: LayoutTemplate},
+  {category: 'mobile', icon: Smartphone},
+  {category: 'testing', icon: FlaskConical}
 ] as const;
+
+const spokenLanguages = ['spanish', 'english'] as const;
 
 // Each card links to its project on /projects (the entry's id is its slug).
 // Copy lives in messages under About.featured.items.<id>; the cover and the
@@ -68,7 +80,12 @@ function cardDetails(slug: ProjectSlug, alsoFrom?: ProjectSlug) {
 const hasBadgeImage = (badge: string) =>
   existsSync(path.join(process.cwd(), 'public', badge));
 
-type ExperienceCopy = {summary?: string; highlights: string[]};
+type ProjectCopy = {name: string; client?: string; highlights: string[]};
+type ExperienceCopy = {
+  summary?: string;
+  highlights?: string[];
+  projects?: Record<string, ProjectCopy>;
+};
 type SkillCopy = {title: string; core: string[]; also: string[]};
 
 const sections = [
@@ -149,6 +166,9 @@ export default async function AboutPage({
                 Daniel Tapia
               </p>
               <p className="mt-1 text-sm text-primary">{t('headline')}</p>
+              <p className="mt-1 font-mono text-xs text-muted-foreground">
+                {t('focus')}
+              </p>
               <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                 <MapPin size={13} />
                 {t('location')}
@@ -183,10 +203,10 @@ export default async function AboutPage({
                   })}
                 </p>
                 <p className="leading-relaxed text-muted-foreground">
-                  {t('bio.stack')}
+                  {t('bio.ai')}
                 </p>
                 <p className="leading-relaxed text-muted-foreground">
-                  {t('bio.leadership')}
+                  {t('bio.stack')}
                 </p>
               </div>
 
@@ -311,45 +331,60 @@ export default async function AboutPage({
                               {copy.summary}
                             </p>
                           )}
-                          <div className="mt-3">
-                            <BulletList items={copy.highlights} />
-                          </div>
-                          <ul className="mt-4 flex flex-wrap gap-2">
-                            {exp.techs.map((tech) => (
-                              <li
-                                key={tech}
-                                className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
-                              >
-                                {tech}
-                              </li>
-                            ))}
-                          </ul>
-                          {'project' in exp && (
-                            <div className="mt-5 rounded-lg border border-border bg-background/40 p-4">
-                              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                                {t('keyProject')}
-                              </p>
-                              <p className="mt-1 font-medium text-foreground">
-                                {t(`experience.${exp.id}.project.name`)}
-                              </p>
-                              <p className="mt-0.5 text-xs text-muted-foreground">
-                                {t(`experience.${exp.id}.project.client`)}
-                              </p>
-                              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                                {t(`experience.${exp.id}.project.description`)}
-                              </p>
-                              <ul className="mt-3 flex flex-wrap gap-2">
-                                {exp.project.techs.map((tech) => (
-                                  <li
-                                    key={tech}
-                                    className="rounded-md border border-border bg-background/60 px-2.5 py-1 text-xs text-muted-foreground"
-                                  >
-                                    {tech}
-                                  </li>
-                                ))}
-                              </ul>
+                          {copy.highlights && (
+                            <div className="mt-3">
+                              <BulletList items={copy.highlights} />
                             </div>
                           )}
+                          {exp.techs.length > 0 && (
+                            <ul className="mt-4 flex flex-wrap gap-2">
+                              {exp.techs.map((tech) => (
+                                <li
+                                  key={tech}
+                                  className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+                                >
+                                  {tech}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          {'projects' in exp &&
+                            exp.projects.map((project) => {
+                              const projectCopy = copy.projects?.[project.id];
+                              if (!projectCopy) return null;
+
+                              return (
+                                <div
+                                  key={project.id}
+                                  className="mt-5 rounded-lg border border-border bg-background/40 p-4"
+                                >
+                                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                                    {t('keyProject')}
+                                  </p>
+                                  <p className="mt-1 font-medium text-foreground">
+                                    {projectCopy.name}
+                                  </p>
+                                  {projectCopy.client && (
+                                    <p className="mt-0.5 text-xs text-muted-foreground">
+                                      {projectCopy.client}
+                                    </p>
+                                  )}
+                                  <div className="mt-3">
+                                    <BulletList items={projectCopy.highlights} />
+                                  </div>
+                                  <ul className="mt-3 flex flex-wrap gap-2">
+                                    {project.techs.map((tech) => (
+                                      <li
+                                        key={tech}
+                                        className="rounded-md border border-border bg-background/60 px-2.5 py-1 text-xs text-muted-foreground"
+                                      >
+                                        {tech}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              );
+                            })}
                         </div>
                       </Reveal>
                     </li>
@@ -364,14 +399,20 @@ export default async function AboutPage({
                 {t('skillsIntro')}
               </p>
               <div className="grid gap-5 sm:grid-cols-2">
-                {skillCategories.map(({category, icon: Icon}, index) => {
+                {skillCategories.map((entry, index) => {
+                  const {category, icon: Icon} = entry;
                   const skill = messages.skills[category] as SkillCopy;
+                  const wide = 'wide' in entry && entry.wide;
 
                   return (
                     <Reveal
                       key={category}
-                      delay={(index % 2) * 100}
-                      className="rounded-xl border border-border bg-card/60 p-5 transition-colors hover:border-primary/40"
+                      // The wide card fills the first row; the rest pair up.
+                      delay={wide ? 0 : ((index - 1) % 2) * 100}
+                      className={cn(
+                        'rounded-xl border border-border bg-card/60 p-5 transition-colors hover:border-primary/40',
+                        wide && 'sm:col-span-2'
+                      )}
                     >
                       <h3 className="mb-4 flex items-center gap-3 font-semibold text-foreground">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
@@ -448,6 +489,76 @@ export default async function AboutPage({
                     </div>
                   </Reveal>
                 ))}
+              </div>
+
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <Reveal className="flex items-start gap-4 rounded-xl border border-border bg-card/60 p-5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                    <GraduationCap size={20} className="text-primary" />
+                  </span>
+                  <div className="space-y-1">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      {t('education.title')}
+                    </h3>
+                    <p className="font-semibold text-foreground">
+                      {t('education.degree')}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {t('education.school')}
+                    </p>
+                  </div>
+                </Reveal>
+
+                <Reveal
+                  delay={100}
+                  className="flex items-start gap-4 rounded-xl border border-border bg-card/60 p-5"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                    <Languages size={20} className="text-primary" />
+                  </span>
+                  <div className="space-y-2">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      {t('languages.title')}
+                    </h3>
+                    <dl className="space-y-1.5">
+                      {spokenLanguages.map((id) => (
+                        <div key={id}>
+                          <dt className="inline font-semibold text-foreground">
+                            {t(`languages.items.${id}.name`)}
+                          </dt>
+                          <dd className="inline text-sm text-muted-foreground">
+                            {' · '}
+                            {t(`languages.items.${id}.level`)}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </Reveal>
+
+                <Reveal className="rounded-xl border border-border bg-card/60 p-5 sm:col-span-2">
+                  <h3 className="mb-4 flex items-center gap-3 font-semibold text-foreground">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <BookOpen size={18} className="text-primary" />
+                    </span>
+                    {t('coursesTitle')}
+                  </h3>
+                  <ul className="divide-y divide-border">
+                    {courses.map((course) => (
+                      <li
+                        key={course.title}
+                        className="flex flex-col gap-0.5 py-2.5 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                      >
+                        <span className="text-sm text-foreground">
+                          {course.title}
+                        </span>
+                        <span className="shrink-0 text-xs text-muted-foreground">
+                          {course.issuer} · {course.year}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
               </div>
             </section>
           </div>

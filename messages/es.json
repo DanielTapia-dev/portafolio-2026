@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Daniel Tapia | Desarrollador Full Stack Senior",
-    "description": "Daniel Tapia es Desarrollador Full Stack Senior: participa en decisiones de arquitectura y lidera a un grupo de desarrolladores en Falabella Seller Center. React, Angular, Node.js/NestJS, PostgreSQL y AWS."
+    "title": "Daniel Tapia | Ingeniero de Software Senior, Python e Ingeniería de IA",
+    "description": "Ingeniero de Software Senior con más de 7 años de experiencia en Python, TypeScript, ingeniería de IA, integraciones con LLMs, automatización de flujos de trabajo y arquitectura cloud en AWS."
   },
   "Header": {
     "home": "Inicio",
@@ -17,12 +17,12 @@
     "availability": "Disponible para nuevas oportunidades",
     "greeting": "Hola, soy",
     "roles": {
-      "fullstack": "Desarrollador Full Stack Senior",
-      "frontend": "React · Angular · Microfrontends",
-      "backend": "Node.js · NestJS · PostgreSQL",
-      "cloud": "AWS · Terraform"
+      "engineer": "Ingeniero de Software Senior",
+      "ai": "Ingeniería de IA · LLMs",
+      "backend": "Python · TypeScript · Node.js",
+      "cloud": "AWS · Arquitectura cloud"
     },
-    "intro": "Desarrollador Full Stack Senior en Falabella Seller Center a través de SmartJob. Participo en decisiones de arquitectura, lidero a un grupo de desarrolladores en el equipo de Promociones y sigo trabajando directamente en el código, de la interfaz a los servicios que la sostienen.",
+    "intro": "Ingeniero de Software Senior con más de 7 años construyendo software en producción para plataformas fintech, de e-commerce, de salud y empresariales. Me enfoco en backends con Python y TypeScript, integraciones con LLMs, automatización de flujos y arquitectura cloud en AWS.",
     "viewProjects": "Ver proyectos",
     "contactMe": "Contáctame",
     "askAvatar": "Habla con mi avatar",
@@ -44,7 +44,7 @@
   "About": {
     "eyebrow": "Sobre mí",
     "title": "De las decisiones de arquitectura al código en producción",
-    "headline": "Desarrollador Full Stack Senior",
+    "headline": "Ingeniero de Software Senior",
     "location": "Ecuador · Disponible para trabajo remoto",
     "navLabel": "Secciones de la página",
     "current": "Actual",
@@ -62,19 +62,19 @@
       }
     },
     "subtitle": "Quién soy, de qué soy responsable hoy y el trabajo que lo respalda.",
-    "avatarAlt": "Daniel Tapia - Desarrollador Full Stack Senior",
+    "avatarAlt": "Daniel Tapia - Ingeniero de Software Senior",
     "sections": {
       "bio": "Biografía",
       "featured": "Proyectos destacados",
       "experience": "Experiencia",
       "skills": "Habilidades",
-      "certifications": "Certificaciones"
+      "certifications": "Certificaciones y formación"
     },
     "bio": {
-      "intro": "Soy Desarrollador Full Stack Senior, con más de 7 años construyendo productos web de punta a punta, desde la base de datos y la API hasta la interfaz.",
-      "current": "Actualmente trabajo en <highlight>SmartJob</highlight> para <highlight>Falabella Seller Center</highlight>, en el equipo de Promociones. Participo en las decisiones de arquitectura del equipo, lidero a un grupo de desarrolladores en el diseño y la implementación de nuevas funcionalidades y sigo trabajando directamente en el código. Las promociones que construimos las usan vendedores en Chile, Colombia y Perú.",
-      "stack": "Mi trabajo abarca todo el stack: React, Next.js y Angular en el cliente, incluidas arquitecturas de microfrontends; Node.js con NestJS y Fastify, .NET 8, Java con Spring Boot y Python en el servidor; y PostgreSQL, MongoDB, MySQL y Oracle para los datos. En FactuPro, una plataforma de facturación que desarrollo y opero, también me encargo de la infraestructura en AWS, definida con Terraform.",
-      "leadership": "En el liderazgo, decido con el equipo cómo deben construirse las funcionalidades, divido las iniciativas en entregables, reviso código y acompaño a los desarrolladores."
+      "intro": "Soy Ingeniero de Software Senior, con más de 7 años de experiencia construyendo software en producción para plataformas fintech, de e-commerce, de salud y empresariales. Mis fortalezas principales son la ingeniería backend con Python, TypeScript y Node.js, la ingeniería de IA con modelos de lenguaje (LLMs) y la arquitectura cloud en AWS.",
+      "current": "Actualmente trabajo en <highlight>SmartJob</highlight> para <highlight>Falabella Seller Center</highlight>, en el equipo de Promociones. Construyo flujos promocionales basados en configuración y los servicios backend-for-frontend en Fastify que los sostienen, usados por vendedores en Chile, Colombia y Perú. Por mi seniority, también guío a un grupo de desarrolladores y participo en las decisiones de arquitectura del equipo.",
+      "ai": "En IA, integro modelos de lenguaje a través de las APIs de OpenAI y Anthropic, aplico prompt engineering para mejorar la calidad de las respuestas y la ejecución de tareas, y conecto las capacidades de los modelos con APIs externas y sistemas de negocio. También diseño automatizaciones de procesos con n8n que conectan servicios en Node.js, CRMs, la API de WhatsApp y Google Sheets.",
+      "stack": "En el backend construyo servicios y APIs REST con Python, Node.js, NestJS y Fastify, sobre PostgreSQL, MongoDB y Redis, y uso Elasticsearch para indexar y buscar en grandes volúmenes de datos. En el frontend trabajo con React, Next.js y Angular. Tengo la certificación AWS Certified Solutions Architect – Associate, y en FactuPro, una plataforma de facturación que desarrollo y opero, me encargo de la infraestructura en AWS, definida con Terraform."
     },
     "featured": {
       "viewProject": "Ver proyecto",
@@ -82,12 +82,12 @@
         "falabella": {
           "label": "SmartJob · Falabella",
           "title": "Falabella Seller Center – Promociones",
-          "summary": "Promociones usadas por vendedores en Chile, Colombia y Perú. Participo en las decisiones de arquitectura, lidero a un grupo de desarrolladores y sigo trabajando directamente en el código."
+          "summary": "Flujos promocionales basados en configuración y servicios BFF para vendedores en Chile, Colombia y Perú. Participo en las decisiones de arquitectura, guío a un grupo de desarrolladores y sigo trabajando directamente en el código."
         },
         "armada": {
           "label": "Freelance · Armada Global LLC",
           "title": "Armada Reserve",
-          "summary": "Plataforma fintech para mesas de operaciones de reportos (repo) que gestiona el ciclo de cada operación, desde el registro y el cumplimiento previo hasta la liquidación."
+          "summary": "Plataforma fintech de operaciones de reporto (repo) que gestiona el ciclo de vida de cada operación. Construí servicios backend y APIs REST con Python y NestJS, con mensajería en Kafka y búsqueda con Elasticsearch."
         },
         "hits": {
           "label": "MushroomSoft · Axle Informatics",
@@ -104,13 +104,13 @@
     "experience": {
       "falabella": {
         "period": "Ene 2026 — Actualidad",
-        "title": "Desarrollador Full Stack Senior",
+        "title": "Ingeniero de Software Senior",
         "summary": "Dominio de Promociones de Falabella Seller Center, usado por vendedores del marketplace en Chile, Colombia y Perú.",
         "highlights": [
-          "Participo en las decisiones de arquitectura de los microfrontends y flujos promocionales del equipo, y lidero a un grupo de desarrolladores en el diseño e implementación de nuevas funcionalidades.",
-          "Construyo componentes reutilizables en React + TypeScript para flujos promocionales basados en configuración y dashboards para vendedores.",
-          "Desarrollo y mantengo servicios backend-for-frontend (BFF) con Fastify que conectan los flujos en React con servicios REST, métricas de promociones y autenticación, con manejo de errores resiliente.",
-          "Trabajo con los equipos de producto, diseño, QA y backend en un entorno ágil, participando en revisiones de código, validación de releases y decisiones técnicas."
+          "Aumenté las ventas un 30% en 2026 desarrollando flujos promocionales basados en configuración y componentes de alto tráfico para los dashboards de vendedores de Falabella Seller Center con React y TypeScript.",
+          "Diseñé la arquitectura de microservicios backend-for-frontend (BFF) en Fastify que conectan los flujos en React con APIs REST, métricas de promociones y un manejo de errores resiliente, para vendedores del marketplace en Chile, Colombia y Perú.",
+          "Colaboré con equipos ágiles multidisciplinarios, impulsando revisiones de código, validaciones de releases y decisiones clave de arquitectura técnica.",
+          "Apliqué prácticas de ingeniería de IA integrando modelos de lenguaje (LLMs) a través de las APIs de OpenAI y Anthropic, con prompt engineering para desarrollar soluciones con IA y mejorar los flujos de desarrollo."
         ]
       },
       "stafi": {
@@ -118,26 +118,43 @@
         "title": "Desarrollador Full Stack",
         "summary": "Plataforma principal de Stafi, en el frontend con Next.js y el backend con NestJS.",
         "highlights": [
-          "Desarrollé funcionalidades principales para los módulos de gestión de tareas del personal y los flujos de documentación de punta a punta.",
+          "Desarrollé funcionalidades principales de la plataforma de Stafi, para los módulos de gestión de tareas del personal y los flujos de documentación de punta a punta.",
           "Construí funcionalidades de frontend con Next.js y TypeScript, cuidando la mantenibilidad y la experiencia de usuario.",
-          "Implementé APIs y lógica de negocio con NestJS, con autenticación y control de acceso mediante Clerk.",
-          "Construí y mantuve modelos de datos y migraciones con TypeORM sobre PostgreSQL para módulos como Escalamientos y Reuniones.",
-          "Desplegué funcionalidades en producción con Vercel dentro de un equipo ágil y multidisciplinario."
+          "Implementé APIs y lógica de negocio con NestJS, con autenticación segura y control de acceso mediante Clerk.",
+          "Desplegué funcionalidades listas para producción con Vercel dentro de un equipo ágil y multidisciplinario."
         ]
       },
       "freelance-fullstack": {
-        "period": "Mar 2025 — Nov 2025",
+        "period": "Mar 2025 — Oct 2025",
         "title": "Arquitecto de Software",
-        "summary": "Trabajo freelance de arquitectura y full stack: la plataforma fintech Armada Reserve, automatización y plataformas web en producción.",
+        "summary": "Arquitectura e ingeniería freelance: una plataforma fintech de operaciones, un sistema de gestión de talleres en producción y automatización de negocio con IA.",
         "highlights": [
-          "Contribuí a Armada Reserve, una plataforma fintech de operaciones de reporto (repo) para Armada Global LLC, con Next.js, NestJS, TypeScript, PostgreSQL, Kafka, Auth0, Kubernetes y Terraform.",
-          "Construí flujos de automatización en n8n que integran servicios en Node.js, CRMs, la API de WhatsApp y Google Sheets para agilizar la gestión de leads y la comunicación con clientes.",
-          "Configuré AWS S3 y CloudFront, CI/CD con GitHub Actions, índices en MySQL, caché con Redis, SSL, WAF y control de acceso para plataformas web en producción."
+          "Diseñé e implementé automatizaciones de procesos de negocio de punta a punta con n8n, integrando servicios en Node.js, plataformas CRM, la API de WhatsApp y Google Sheets para automatizar la gestión de leads, la sincronización de datos y la comunicación con clientes.",
+          "Desarrollé integraciones basadas en LLMs mediante APIs de modelos de IA, aplicando técnicas de prompt engineering para mejorar la calidad de las respuestas, la ejecución de tareas y la interacción con servicios externos.",
+          "Diseñé prompts reutilizables y flujos basados en IA para apoyar la automatización de procesos de negocio e integrar las capacidades de los modelos de lenguaje en las aplicaciones.",
+          "Desarrollé integraciones de APIs que conectan servicios externos y sistemas de negocio, agilizando procesos operativos y reduciendo tareas manuales."
         ],
-        "project": {
-          "name": "Armada Reserve",
-          "client": "Cliente: Armada Global LLC · Contratación a través de Latam Hire",
-          "description": "Plataforma fintech de operaciones de reporto (repo trading), con soporte a las operaciones de negociación y al ciclo de vida de las transacciones."
+        "projects": {
+          "armada": {
+            "name": "Armada Reserve",
+            "client": "Cliente: Armada Global LLC · Fintech · Contratación a través de Latam Hire",
+            "highlights": [
+              "Desarrollé una plataforma fintech de operaciones de reporto (repo trading) junto al equipo de Armada Global Group, con soporte a las operaciones de negociación y al ciclo de vida de las transacciones.",
+              "Construí servicios backend, APIs REST y lógica de negocio con Python, NestJS, TypeScript y PostgreSQL, integrando Kafka para la comunicación asíncrona.",
+              "Implementé Elasticsearch para indexar y buscar información financiera, configurando mappings, analizadores y la puntuación de relevancia.",
+              "Contribuí a la arquitectura de la plataforma y al despliegue de la infraestructura con Kubernetes y Terraform, con Auth0 para la autenticación."
+            ]
+          },
+          "talleres": {
+            "name": "Sistema de gestión automotriz",
+            "client": "Cliente: TALLERES SRG S.A. · En producción",
+            "highlights": [
+              "Diseñé, desarrollé y desplegué en producción una plataforma de gestión de talleres con Python, Node.js y NestJS; clientes reales la usan activamente.",
+              "Implementé módulos de gestión de clientes y vehículos, órdenes de trabajo, servicios e historial de mantenimiento.",
+              "Integré PostgreSQL como base de datos principal y Elasticsearch para la indexación y la búsqueda avanzada de clientes, vehículos y registros de reparación.",
+              "Desarrollé APIs REST y lógica de negocio en el backend con Python y NestJS, priorizando la escalabilidad, la mantenibilidad y el rendimiento."
+            ]
+          }
         }
       },
       "axle": {
@@ -154,132 +171,195 @@
       "zeyo": {
         "period": "Jul 2022 — Mar 2023",
         "title": "Desarrollador Full Stack Semi Senior",
-        "summary": "Sistemas de trazabilidad respaldados en blockchain para gobierno e industria.",
+        "summary": "Procesamiento de datos, búsqueda y sistemas de trazabilidad respaldados en blockchain para gobierno e industria.",
         "highlights": [
-          "CERTERO: desarrollé nuevas funcionalidades junto al Consejo Nacional Electoral de Ecuador, dando soporte a la trazabilidad de votos mediante una implementación en blockchain.",
-          "Optimicé procesos de ingesta de datos en Python y JavaScript para procesar más de 800 mil registros en menos de 6 horas.",
-          "Construí y mantuve el sitio institucional de la empresa en Angular, con AWS S3 para los archivos multimedia y despliegues automatizados con GitHub Actions y WP-CLI.",
-          "Safetrack: entregué los módulos de gestión de órdenes de compra y de trazabilidad y reportes para el etiquetado de productos con códigos QR."
+          "Desarrollé flujos de procesamiento e ingesta de datos en Python, que procesan más de 800.000 registros en menos de 6 horas con Python, JavaScript y Elasticsearch.",
+          "Optimicé los pipelines de ingesta, transformación e indexación de datos para mejorar la eficiencia del procesamiento y el rendimiento de las consultas.",
+          "Implementé la indexación en Elasticsearch con mappings y analizadores personalizados, mejorando la precisión y la relevancia de las búsquedas mediante una puntuación de relevancia propia."
         ]
       },
       "kengisoft": {
-        "period": "May 2021 — Ago 2022",
+        "period": "Ago 2021 — Jun 2022",
         "title": "Desarrollador Junior",
         "highlights": [
           "Desarrollé un sistema de facturación electrónica con Node.js y Angular, incluidas mejoras en su integración de pagos.",
-          "Construí un sistema de packing list con Angular y Spring Boot para agilizar la logística e integrarse con los sistemas de inventario.",
-          "Contribuí a una plataforma educativa y entregué un sitio de marketing en WordPress con plugins a medida y dashboards de analítica."
+          "Construí un sistema de packing list con Angular y Spring Boot para agilizar la logística e integrarse con los sistemas de inventario."
         ]
       },
       "freelance-web": {
-        "period": "Oct 2019 — May 2021",
+        "period": "Oct 2019 — Ago 2021",
         "title": "Desarrollador Web",
-        "summary": "Sistemas web para instituciones y empresas ecuatorianas.",
-        "highlights": [
-          "Cuerpo de Bomberos de Latacunga: diseñé e implementé un sistema de gestión de pagos y depuré la base de datos deprecada de la institución. Esa depuración hizo posible recuperar más de USD 500.000 en cuentas vencidas, que el personal de recaudación, como los cajeros, fue cobrando de forma gradual durante aproximadamente un año.",
-          "Empresa Eléctrica Ambato (EEASA): construí sistemas de trazabilidad con Java Spring Boot, Angular y Oracle que mejoraron la visibilidad de los incidentes y los tiempos de respuesta."
-        ]
+        "summary": "Sistemas web para instituciones públicas ecuatorianas.",
+        "projects": {
+          "latacunga": {
+            "name": "Sistema de gestión de pagos",
+            "client": "Cliente: Cuerpo de Bomberos de Latacunga",
+            "highlights": [
+              "Diseñé y desarrollé el sistema de punta a punta para gestionar y recuperar cuentas vencidas, lo que contribuyó a recuperar más de USD 500.000.",
+              "Construí los procesos de extracción, depuración e indexación de más de 30 años de registros históricos recuperados de SQL Server.",
+              "Integré Elasticsearch para indexar y buscar grandes volúmenes de registros históricos de clientes, obligaciones y cuentas vencidas, mejorando la búsqueda y el filtrado.",
+              "Desarrollé servicios backend con Java Spring Boot e interfaces con Angular para la gestión de la información institucional."
+            ]
+          },
+          "eeasa": {
+            "name": "Sistemas de trazabilidad",
+            "client": "Cliente: Empresa Eléctrica Ambato (EEASA)",
+            "highlights": [
+              "Desarrollé sistemas de trazabilidad con Java Spring Boot, Angular y Oracle para mejorar la visibilidad de los incidentes y los tiempos de respuesta."
+            ]
+          }
+        }
       }
     },
     "keyProject": "Proyecto destacado",
     "skillsTitle": "Habilidades",
-    "skillsIntro": "Agrupadas por área. Las destacadas son las que respaldan los roles y proyectos de este sitio.",
+    "skillsIntro": "Agrupadas por área. “También he usado” lista otras herramientas que aparecen en los roles y proyectos de este sitio.",
     "alsoUsed": "También he usado",
     "skills": {
-      "frontend": {
-        "title": "Frontend",
+      "languages": {
+        "title": "Lenguajes",
         "core": [
-          "React",
-          "Next.js",
+          "Python",
           "TypeScript",
-          "Angular",
-          "PrimeNG",
-          "Tailwind CSS",
-          "i18n"
+          "JavaScript",
+          "Java",
+          "C#",
+          "SQL"
         ],
-        "also": [
-          "SCSS Modules",
-          "Bootstrap"
-        ]
+        "also": []
+      },
+      "ai": {
+        "title": "Ingeniería de IA y LLMs",
+        "core": [
+          "Modelos de lenguaje (LLMs)",
+          "OpenAI API",
+          "Claude API",
+          "Prompt Engineering",
+          "Integración de LLMs",
+          "Gestión de contexto",
+          "Desarrollo asistido por IA",
+          "Diseño de flujos con IA"
+        ],
+        "also": []
+      },
+      "agents": {
+        "title": "Agentes de IA y automatización",
+        "core": [
+          "Desarrollo de agentes de IA",
+          "Tool Calling",
+          "Function Calling",
+          "Flujos agénticos",
+          "n8n",
+          "Automatización de procesos de negocio",
+          "Integraciones con APIs de terceros"
+        ],
+        "also": []
       },
       "backend": {
         "title": "Backend",
         "core": [
+          "FastAPI",
           "Node.js",
           "NestJS",
           "Fastify",
+          "Spring Boot"
+        ],
+        "also": [
+          "APIs REST",
           ".NET 8",
-          "Spring Boot",
-          "REST APIs",
-          "Python"
-        ],
-        "also": [
-          "GraphQL"
-        ]
-      },
-      "architecture": {
-        "title": "Arquitectura y diseño de sistemas",
-        "core": [
-          "Microfrontends",
-          "Microservicios",
-          "Design Systems",
-          "Funcionalidades basadas en configuración",
-          "Modelado de datos y migraciones",
-          "Infraestructura como código"
-        ],
-        "also": []
-      },
-      "data": {
-        "title": "Bases de datos y procesamiento de datos",
-        "core": [
-          "PostgreSQL",
-          "MongoDB",
-          "MySQL",
-          "Oracle",
-          "Redis",
-          "Pipelines de ingesta de datos"
-        ],
-        "also": [
-          "SQL Server"
+          "Kafka",
+          "Express"
         ]
       },
       "cloud": {
         "title": "Cloud y DevOps",
         "core": [
-          "AWS (EC2, S3, IAM, RDS, Lambda)",
-          "Terraform",
+          "AWS (EC2, S3, CloudFront, IAM, RDS, Lambda)",
           "Docker",
-          "Kubernetes",
-          "GitHub Actions",
           "CI/CD",
-          "CloudFront",
-          "Vercel",
-          "Azure DevOps"
+          "GitHub Actions",
+          "Azure DevOps",
+          "Terraform"
+        ],
+        "also": [
+          "Kubernetes",
+          "Vercel"
+        ]
+      },
+      "data": {
+        "title": "Bases de datos, búsqueda y caché",
+        "core": [
+          "PostgreSQL",
+          "MongoDB",
+          "Redis",
+          "MySQL",
+          "Oracle",
+          "Elasticsearch",
+          "Indexación de datos"
+        ],
+        "also": [
+          "SQL Server"
+        ]
+      },
+      "frontend": {
+        "title": "Frontend",
+        "core": [
+          "React",
+          "Next.js",
+          "Angular"
+        ],
+        "also": [
+          "PrimeNG",
+          "Tailwind CSS",
+          "Microfrontends"
+        ]
+      },
+      "mobile": {
+        "title": "Desarrollo móvil",
+        "core": [
+          "React Native",
+          "Flutter"
         ],
         "also": []
       },
-      "practices": {
-        "title": "Prácticas de ingeniería y liderazgo",
+      "testing": {
+        "title": "Testing y entrega",
         "core": [
-          "Liderazgo técnico",
-          "Revisión de código",
-          "Planificación y desglose de entregables",
-          "Mentoría",
-          "Colaboración con producto, diseño y backend"
-        ],
-        "also": [
+          "Jest",
+          "Playwright",
+          "Pruebas unitarias",
+          "Pruebas de integración",
+          "Pruebas E2E",
+          "Revisiones de código",
+          "Agile",
           "Scrum",
-          "Kanban",
-          "Jira",
-          "Figma",
-          "Git",
-          "GitHub",
-          "Bitbucket"
-        ]
+          "Kanban"
+        ],
+        "also": []
       }
     },
     "verify": "Verificar en Credly",
-    "verifyLabel": "Verificar {title} en Credly (se abre en una pestaña nueva)"
+    "verifyLabel": "Verificar {title} en Credly (se abre en una pestaña nueva)",
+    "focus": "Python · Ingeniería de IA · Cloud",
+    "education": {
+      "title": "Formación",
+      "degree": "Ingeniería en Sistemas Computacionales e Informáticos",
+      "school": "Universidad Técnica de Ambato, Ecuador"
+    },
+    "languages": {
+      "title": "Idiomas",
+      "items": {
+        "spanish": {
+          "name": "Español",
+          "level": "Nativo"
+        },
+        "english": {
+          "name": "Inglés",
+          "level": "C1 – Competencia profesional"
+        }
+      }
+    },
+    "coursesTitle": "Cursos"
   },
   "Projects": {
     "eyebrow": "Portafolio",
@@ -295,6 +375,7 @@
         "role": "Freelance · Armada Global LLC, a través de Latam Hire",
         "description": "Una plataforma para mesas de operaciones de reportos (repo) que gestiona el ciclo completo de cada operación, desde el registro y el control de cumplimiento previo hasta la liquidación.",
         "highlights": [
+          "Construí servicios backend y APIs REST con Python, NestJS y PostgreSQL, con Kafka para la comunicación asíncrona y Elasticsearch para indexar y buscar información financiera.",
           "Entregué funcionalidades en la mesa de operaciones y el portal de clientes en Next.js y en la API en NestJS.",
           "Entre ellas: autenticación MFA y step-up con Auth0, flujos de liquidación y wallets con custodia de activos digitales según cada proveedor, y registros contables.",
           "Reforcé la infraestructura en Kubernetes bajo controles SOC 2."
@@ -379,7 +460,7 @@
       },
       "portfolio-v2": {
         "title": "Portafolio personal - 2026 (Versión 2)",
-        "description": "Segunda versión de mi portafolio personal, construida con Next.js y herramientas modernas de frontend. Enfocada en una interfaz limpia, rendimiento, SEO y una presentación clara de mi experiencia profesional y de proyectos reales."
+        "description": "Segunda versión de mi portafolio personal, construida con Next.js y TypeScript en inglés y español. Incluye un avatar de IA que responde las preguntas de los reclutadores sobre mi perfil a través de la API de Claude, con streaming, límites de uso y un tope de gasto mensual."
       },
       "portfolio-v1": {
         "title": "Portafolio personal - 2020 (Versión 1)",
@@ -406,7 +487,7 @@
   "Contact": {
     "eyebrow": "Contacto",
     "title": "Hablemos de tu equipo o tu proyecto",
-    "intro": "¿Buscas un Desarrollador Full Stack Senior que también pueda liderar el diseño de funcionalidades y participar en decisiones de arquitectura? Trabajo con <highlight>React/Next.js</highlight>, <highlight>Angular</highlight>, <highlight>Node.js/NestJS</highlight>, <highlight>PostgreSQL</highlight> y <highlight>AWS con Terraform</highlight>. Cuéntame qué estás construyendo y te responderé.",
+    "intro": "¿Buscas un Ingeniero de Software Senior para backend, IA o cloud? Trabajo con <highlight>Python</highlight>, <highlight>TypeScript y Node.js</highlight>, <highlight>integraciones con LLMs</highlight> y <highlight>AWS</highlight>. Cuéntame qué estás construyendo y te responderé.",
     "directTitle": "Contáctame directamente",
     "emailLabel": "Correo",
     "emailButtonLabel": "Envíame un correo",
@@ -417,21 +498,21 @@
     "findMe": "También puedes encontrarme aquí",
     "helpTitle": "En qué puedo ayudarte",
     "help": {
-      "fullstack": {
-        "title": "Funcionalidades full stack",
-        "description": "Funcionalidades de punta a punta, desde interfaces en React/Next.js o Angular, incluidos microfrontends, hasta los servicios que las sostienen."
-      },
       "backend": {
-        "title": "Backend y datos",
-        "description": "Servicios en NestJS, Fastify, .NET 8 y Spring Boot, modelos de datos y migraciones, sobre PostgreSQL, MongoDB u Oracle."
+        "title": "Backend y APIs",
+        "description": "Servicios y APIs REST con Python, Node.js, NestJS y Fastify sobre PostgreSQL, MongoDB y Redis, con Elasticsearch para búsquedas en grandes volúmenes de datos."
       },
-      "leadership": {
-        "title": "Liderazgo técnico",
-        "description": "Definir cómo se construyen las funcionalidades, dividir el trabajo en entregables, revisar código y guiar a desarrolladores."
+      "ai": {
+        "title": "Ingeniería de IA y automatización",
+        "description": "Integraciones con LLMs a través de las APIs de OpenAI y Anthropic, diseño de prompts, flujos basados en IA y automatizaciones con n8n conectadas a tus sistemas de negocio."
       },
       "cloud": {
         "title": "Cloud e infraestructura",
-        "description": "Infraestructura en AWS definida con Terraform, despliegues con Docker y CI/CD con GitHub Actions."
+        "description": "Arquitectura en AWS, infraestructura definida con Terraform, despliegues con Docker y CI/CD con GitHub Actions."
+      },
+      "fullstack": {
+        "title": "Funcionalidades full stack",
+        "description": "Funcionalidades de punta a punta, desde interfaces en React, Next.js o Angular hasta los servicios que las sostienen, con revisiones de código y decisiones de arquitectura en el camino."
       }
     },
     "success": {
@@ -471,9 +552,9 @@
     "suggestionsLabel": "Preguntas sugeridas",
     "suggestions": {
       "falabella": "¿Qué haces en Falabella?",
+      "ai": "¿Qué experiencia tienes en ingeniería de IA?",
       "stack": "¿Cuál es tu stack principal?",
       "leadership": "¿Tienes experiencia de liderazgo?",
-      "project": "Cuéntame sobre un proyecto destacado.",
       "certifications": "¿Qué certificaciones tienes?",
       "remote": "¿Trabajas en remoto? ¿Te reubicarías?"
     },

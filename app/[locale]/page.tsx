@@ -13,7 +13,7 @@ const navItems = [
   {href: '/contact', key: 'contact'}
 ] as const;
 
-const roleKeys = ['fullstack', 'frontend', 'backend', 'cloud'] as const;
+const roleKeys = ['engineer', 'ai', 'backend', 'cloud'] as const;
 
 // Milliseconds after page load at which each hero element starts animating.
 const LETTER_STAGGER_MS = 45;

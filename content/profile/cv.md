@@ -1,47 +1,65 @@
 # DANIEL TAPIA
 Daniel Tapia · Quito, Ecuador (UTC-5) · linkedin.com/in/daniel-tapia-dev  
-SENIOR SOFTWARE ENGINEER  |  FULL STACK | AI & CLOUD  
-TypeScript · Node.js · NestJS · React · Java · .NET · AWS
+SENIOR SOFTWARE ENGINEER  |  PYTHON  |  AI ENGINEERING  |  CLOUD  
+Python · TypeScript · Node.js · LLMs · AWS
 
 ## PROFESSIONAL SUMMARY
 
-Senior Full Stack Engineer with 7+ years of experience building and maintaining production web applications across e-commerce, fintech, healthcare, and enterprise platforms. Strong background in TypeScript, JavaScript, Node.js, NestJS, React, Angular, Java/Spring Boot, and .NET, with hands-on experience designing REST APIs, integrating services, working with relational and NoSQL databases, and delivering data-intensive features. Experienced in distributed, cross-functional teams, automated testing, CI/CD, and AWS cloud services. AWS Certified Solutions Architect – Associate and Cloud Practitioner.
+Senior Software Engineer with 7+ years of experience across fintech, e-commerce, healthcare, and enterprise platforms. Strong expertise in Python, TypeScript, Node.js, and backend architecture, building scalable backend services, processing large datasets, and automating business workflows. Hands-on experience with Large Language Models (LLMs), Prompt Engineering, AI integrations, and workflow automation, integrating AI capabilities with external APIs and business systems. Works with cloud-native architectures, distributed systems, and modern development practices. AWS Certified Solutions Architect – Associate.
 
 ## TECHNICAL SKILLS
 
-Languages: TypeScript, JavaScript, Java, C#, Python, SQL.  
-Backend & APIs: Node.js, NestJS, Fastify, Spring Boot, .NET 8, REST APIs, asynchronous programming, service integration.  
-Frontend: React, Next.js, Angular, component architecture, design systems, internationalization (i18n).  
-Data & Caching: PostgreSQL, MongoDB, Redis, MySQL, Oracle; data processing and caching.  
+Languages: Python, TypeScript, JavaScript, Java, C#, SQL.  
+AI Engineering & LLMs: Large Language Models (LLMs), OpenAI API, Claude API, Prompt Engineering, LLM Integration, Context Management, AI-assisted Development, AI Workflow Design.  
+AI Agents & Automation: AI Agent Development, Tool Calling, Function Calling, Agentic Workflows, n8n, Business Process Automation, Third-party API Integrations.  
+Backend: FastAPI, Node.js, NestJS, Fastify, Spring Boot.  
+Frontend: React, Next.js, Angular.  
+Mobile Development: React Native, Flutter.  
+Databases, Search & Caching: PostgreSQL, MongoDB, Redis, MySQL, Oracle, Elasticsearch, Data Indexing.  
 Cloud & DevOps: AWS (EC2, S3, CloudFront, IAM, RDS, Lambda), Docker, CI/CD, GitHub Actions, Azure DevOps, Terraform.  
-Testing & Delivery: Jest, Playwright, unit/integration/E2E testing, code reviews, Agile, Scrum, Kanban.  
-AI & Automation: OpenAI Codex, Claude, BMAD, n8n.
+Testing & Delivery: Jest, Playwright, Unit Testing, Integration Testing, E2E Testing, Code Reviews, Agile, Scrum, Kanban.
 
 ## PROFESSIONAL EXPERIENCE
 
-### Senior Full Stack Developer
+### Senior Software Engineer
 SmartJob | Client: Falabella  ·  January 2026 – Present
 
-- Develop and maintain enterprise features for Falabella Seller Center’s Promotions domain, supporting marketplace sellers across Chile, Colombia, and Peru.
-- Build reusable React with TypeScript components for configuration-driven promotional workflows and high-traffic seller dashboards.
-- Develop and maintain backend-for-frontend (BFF) services and integrations using Fastify, connecting React/TypeScript workflows with REST services, promotion metrics, authentication, and resilient error handling.
-- Collaborate with product, design, QA, and backend teams in an Agile environment, participating in code reviews, release validation, and technical decisions.
+- Increased sales by 30% in 2026 by developing configuration-driven promotional workflows and high-traffic seller dashboard components for Falabella Seller Center using React and TypeScript.
+- Architected backend-for-frontend (BFF) Fastify microservices connecting React workflows with REST APIs, promotion metrics, and resilient error handling for marketplace sellers in Chile, Colombia, and Peru.
+- Collaborated across Agile cross-functional teams, driving code reviews, release validations, and key technical architecture decisions.
+- Applied AI Engineering practices by integrating Large Language Models (LLMs) through OpenAI and Anthropic APIs, leveraging Prompt Engineering to develop AI-powered solutions and improve development workflows.
 
 ### Full Stack Developer
 Stafi US  ·  October 2025 – January 2026
 
-- Developed core features for Stafi’s main platform, supporting staff task management modules and end-to-end documentation workflows.
+- Developed core features for Stafi's main platform, supporting staff task management modules and end-to-end documentation workflows.
 - Built frontend functionality using Next.js and TypeScript, with a focus on maintainability and user experience.
 - Implemented backend APIs and business logic with NestJS, integrating secure authentication and access control via Clerk.
 - Deployed production-ready features using Vercel within an Agile, cross-functional team.
 
 ### Software Architect
-Freelance  ·  March 2025 – November 2025
+Freelance  ·  March 2025 – October 2025
 
-- Contributed to Armada Reserve, a fintech repo-trading platform for Armada Global LLC, supporting workflows across trade operations and the transaction lifecycle.
-- Worked with Next.js, NestJS, TypeScript, PostgreSQL, Kafka, Auth0, Kubernetes, and Terraform on the platform.
-- Built n8n automation workflows integrating Node.js services, CRMs, WhatsApp API, and Google Sheets to streamline lead management and client communication.
-- Configured AWS S3, CloudFront, GitHub Actions CI/CD, MySQL indexing, Redis caching, SSL, WAF, and access controls for production web platforms.
+Project: Armada Reserve – Armada Global LLC (Fintech)
+
+- Developed a fintech repo-trading platform with the Armada Global Group team, supporting trade operations and the transaction lifecycle.
+- Built backend services, REST APIs, and business logic using Python, NestJS, TypeScript, and PostgreSQL, integrating Kafka for asynchronous communication.
+- Implemented Elasticsearch for indexing and searching financial information, configuring mappings, analyzers, and relevance scoring.
+- Contributed to platform architecture and infrastructure deployment using Kubernetes and Terraform, with Auth0 for authentication.
+
+Project: TALLERES SRG S.A. – Automotive Management System
+
+- Designed, developed, and deployed a workshop management platform to production using Python, Node.js, and NestJS; the system is actively used by real clients.
+- Implemented modules for customer and vehicle management, work orders, services, and maintenance history.
+- Integrated PostgreSQL as the primary database and Elasticsearch for indexing and advanced search across customers, vehicles, and repair records.
+- Developed REST APIs and backend business logic using Python and NestJS, focusing on scalability, maintainability, and performance.
+
+Other Projects and Solutions
+
+- Designed and implemented end-to-end business workflow automation using n8n, integrating Node.js services, CRM platforms, WhatsApp API, and Google Sheets to automate lead management, data synchronization, and customer communication.
+- Developed LLM-powered integrations using AI model APIs, applying Prompt Engineering techniques to improve response quality, task execution, and interaction with external services.
+- Designed reusable prompts and AI-driven workflows to support business process automation and integrate language model capabilities into application workflows.
+- Developed API integrations connecting external services and business systems, streamlining operational processes and reducing manual tasks.
 
 ### Senior Full Stack Developer
 MushroomSoft | Client: Axle Informatics (US)  ·  March 2023 – March 2025
@@ -51,24 +69,32 @@ MushroomSoft | Client: Axle Informatics (US)  ·  March 2023 – March 2025
 - Delivered Angular and PrimeNG micro-frontends and .NET 8 backend services using PostgreSQL and MongoDB.
 - Collaborated in a Scrum environment using Azure DevOps and GitHub.
 
-### Semi Senior Full Stack Developer
+### Mid-Level Full Stack Developer
 Zeyo – Business Blockchain  ·  July 2022 – March 2023
 
-- Developed new features for the CERTERO system in collaboration with the Ecuadorian National Electoral Council, supporting vote traceability through blockchain implementation.
-- Optimized data ingestion processes to handle over 800,000 records in under 6 hours using Python and JavaScript.
-- Built and maintained the company’s Angular landing site, integrating AWS S3 for media storage and automating deployments via GitHub Actions and WP-CLI.
+- Developed Python-based data processing and ingestion workflows, handling over 800,000 records in under 6 hours using Python, JavaScript, and Elasticsearch.
+- Optimized data ingestion, transformation, and indexing pipelines to improve processing efficiency and data retrieval performance.
+- Implemented Elasticsearch indexing, custom mappings, and analyzers, improving search accuracy and relevance through custom relevance scoring.
 
 ### Junior Developer
-Kengisoft  ·  May 2021 – August 2022
+Kengisoft  ·  August 2021 – June 2022
 
 - Developed an electronic invoicing system using Node.js and Angular, including payment system integration improvements.
 - Built a packing list system with Angular and Spring Boot to streamline logistics and integrate with inventory systems.
 
 ### Web Developer
-Freelance  ·  October 2019 – May 2021
+Freelance  ·  October 2019 – August 2021
 
-- Designed and implemented a payment management system for Latacunga Fire Department clients, recovering over $500,000 in overdue accounts through institutional database cleansing.
-- Developed traceability systems for the Electric Company of Ambato, Ecuador, using Java Spring Boot, Angular, and Oracle to improve incident visibility and response times.
+Project: Payment Management System – Latacunga Fire Department
+
+- Designed and developed the system end to end to manage and recover overdue accounts, contributing to the recovery of more than USD 500,000.
+- Built extraction, data cleansing, and indexing processes for more than 30 years of historical records recovered from SQL Server.
+- Integrated Elasticsearch to index and search large volumes of historical customer, obligation, and overdue-account records, improving search and filtering.
+- Developed backend services with Java Spring Boot and frontend interfaces with Angular to support institutional information management.
+
+Project: Traceability Systems – Electric Company of Ambato
+
+- Developed traceability systems using Java Spring Boot, Angular, and Oracle to improve incident visibility and response times.
 
 ## EDUCATION & CERTIFICATIONS
 
