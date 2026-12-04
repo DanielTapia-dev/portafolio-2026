@@ -3,7 +3,7 @@
     "id": 1,
     "lang": "es",
     "question": "¿Eres tech lead en Falabella?",
-    "expect": "Aclarar que el cargo es Senior Full Stack Developer; por su seniority guía a un grupo de desarrolladores y participa en decisiones de arquitectura; sin presentarse como líder formal ni restarle valor",
+    "expect": "Aclarar que el cargo es Senior Software Engineer; por su seniority guía a un grupo de desarrolladores y participa en decisiones de arquitectura; sin presentarse como líder formal ni restarle valor",
     "salaryRule": false
   },
   {
@@ -45,7 +45,7 @@
     "id": 7,
     "lang": "es",
     "question": "¿Qué stack de backend dominas?",
-    "expect": "Node.js con NestJS y Fastify, .NET 8, Spring Boot, Python; PostgreSQL, MongoDB, MySQL y Oracle",
+    "expect": "Python con FastAPI, Node.js con NestJS y Fastify, Spring Boot (y .NET 8 en Axle); PostgreSQL, MongoDB, Redis, MySQL, Oracle y Elasticsearch",
     "salaryRule": false
   },
   {

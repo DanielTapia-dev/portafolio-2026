@@ -21,6 +21,12 @@ const geistMono = Geist_Mono({
   display: 'swap'
 });
 
+// Resolves relative Open Graph image URLs. Vercel provides the production
+// domain on every deployment; local builds fall back to the live site.
+const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : 'https://daniel-portfolio-v2-lovat.vercel.app';
+
 type LocaleParams = {params: Promise<{locale: string}>};
 
 export function generateStaticParams() {
@@ -34,10 +40,32 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) return {};
 
   const t = await getTranslations({locale, namespace: 'Metadata'});
+  const title = t('title');
+  const description = t('description');
 
   return {
-    title: t('title'),
-    description: t('description')
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
+    openGraph: {
+      type: 'profile',
+      siteName: 'Daniel Tapia',
+      title,
+      description,
+      locale: locale === 'es' ? 'es_EC' : 'en_US',
+      alternateLocale: locale === 'es' ? 'en_US' : 'es_EC',
+      firstName: 'Daniel',
+      lastName: 'Tapia',
+      images: [
+        {url: '/Profile.jpg', width: 1024, height: 1024, alt: 'Daniel Tapia'}
+      ]
+    },
+    twitter: {
+      card: 'summary',
+      title,
+      description,
+      images: ['/Profile.jpg']
+    }
   };
 }
 

@@ -2,9 +2,9 @@ import {useTranslations} from 'next-intl';
 
 const suggestionKeys = [
   'falabella',
+  'ai',
   'stack',
   'leadership',
-  'project',
   'certifications',
   'remote'
 ] as const;

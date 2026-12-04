@@ -4,7 +4,7 @@ import {SYSTEM_PROMPT, toClaudeMessages, wrapRecruiterMessage} from './prompt';
 describe('prompt', () => {
   it('states the Falabella role as an owner fact', () =>
     expect(SYSTEM_PROMPT).toMatch(
-      /<owner_facts>[\s\S]*Senior Full Stack Developer, not Tech Lead[\s\S]*<\/owner_facts>/
+      /<owner_facts>[\s\S]*Senior Software Engineer, not Tech Lead[\s\S]*<\/owner_facts>/
     ));
   it('puts the instructions before the profile', () =>
     expect(SYSTEM_PROMPT.indexOf('<rules>')).toBeLessThan(
