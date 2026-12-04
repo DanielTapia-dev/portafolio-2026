@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Estado | Borrador para revisión |
-| Fecha | 2026-11-11 |
+| Fecha | 2026-11-11 (actualizado el 2026-12-04 con el perfil de Senior Software Engineer) |
 | Rama | `feat/recruiter-avatar` |
 | Detalle | Fase 1 (chat de texto) completa. Fases 2 (voz) y 3 (video) a alto nivel |
 
@@ -139,7 +139,7 @@ El documento de perfil se arma con bloques etiquetados. Cuando dos fuentes dicen
 
 | Fuente | Entra | No entra |
 | --- | --- | --- |
-| `messages/*.json` | `Home.availability`, `Home.roles`, `Home.intro`; `About` (titular, ubicación, estadísticas, bio, destacados, experiencia, skills); `Projects.items`; `Contact.intro`, `Contact.location`, `Contact.help` | `Metadata`, `Header`, `Gallery`, etiquetas de navegación, formulario y demás textos de interfaz |
+| `messages/*.json` | `Home.availability`, `Home.roles`, `Home.intro`; `About` (titular, foco, ubicación, estadísticas, bio, destacados, experiencia, skills, estudios, idiomas); `Projects.items`; `Contact.intro`, `Contact.location`, `Contact.help` | `Metadata`, `Header`, `Gallery`, etiquetas de navegación, formulario y demás textos de interfaz |
 | `lib/projects.ts` | Slug, tecnologías, destacado, enlaces de GitHub y de demo (se omiten los `#`) | Rutas de imágenes |
 | `lib/profile.ts` | Empresa, si es el puesto actual, tecnologías por experiencia, tecnologías del proyecto asociado; certificaciones con emisor, código, año y enlace de Credly | Rutas de las insignias e identificadores de analítica |
 | `content/profile/cv.md` | El CV completo salvo los datos de contacto | Teléfono y email |
@@ -197,14 +197,15 @@ If the answer is not in the profile, say you don't have that detail and suggest 
 </rules>
 
 <owner_facts>
-- Role at Falabella, through SmartJob: my title is Senior Full Stack Developer, not Tech Lead. Because of my seniority, the team gave me the responsibility of guiding a group of developers, and I take part in architecture decisions. When asked about leadership, explain it exactly this way: don't present yourself as a formal leader or Tech Lead, and don't downplay that responsibility either.
+- Role at Falabella, through SmartJob: my title is Senior Software Engineer, not Tech Lead. Because of my seniority, the team gave me the responsibility of guiding a group of developers, and I take part in architecture decisions. When asked about leadership, explain it exactly this way: don't present yourself as a formal leader or Tech Lead, and don't downplay that responsibility either.
 - Location: I'm based in Quito, Ecuador (UTC-5). I work remotely with teams in the United States and Latin America, and I'm open to relocating. Details of a relocation (country, timing, visa) are for a direct conversation: offer the contact options.
+- FactuPro is my own product, separate from the electronic invoicing system I built at Kengisoft (2021–2022). Never present them as the same system or suggest that one came from the other.
 </owner_facts>
 
 {knowledge}
 ```
 
-**Aclaración de Falabella, tal como la pidió Daniel:** su cargo es Senior Full Stack Developer, no Tech Lead. Por su seniority, el equipo le asignó la responsabilidad de guiar a un grupo de desarrolladores y participa en decisiones de arquitectura. Si preguntan por liderazgo, el avatar lo explica así, sin presentarse como líder formal y sin restarle valor a esa responsabilidad.
+**Aclaración de Falabella, tal como la pidió Daniel:** su cargo es Senior Software Engineer, no Tech Lead. Por su seniority, el equipo le asignó la responsabilidad de guiar a un grupo de desarrolladores y participa en decisiones de arquitectura. Si preguntan por liderazgo, el avatar lo explica así, sin presentarse como líder formal y sin restarle valor a esa responsabilidad.
 
 **Interpretación de "cierra ofreciendo un siguiente paso":**
 
@@ -473,7 +474,7 @@ Ventana deslizante con `@upstash/ratelimit`. Los valores se pueden cambiar por v
   - Título y una línea de presentación.
   - Aviso de §11.
 - **Primer mensaje:** fijo y traducido. No llama al modelo ni cuesta nada.
-- **Preguntas sugeridas:** 6 botones (Falabella, stack, liderazgo, proyecto destacado, certificaciones, remoto y reubicación). Desaparecen tras la primera pregunta.
+- **Preguntas sugeridas:** 6 botones (Falabella, IA, stack, liderazgo, certificaciones, remoto y reubicación). Desaparecen tras la primera pregunta.
 - **Respuestas:** el texto aparece a medida que llega. Antes del primer fragmento se muestra "Pensando…". Los saltos de línea y las listas con guiones se respetan como texto.
 - **Enlaces:** solo se convierten en enlace `/contact`, `/es/contact` y la URL de LinkedIn. Cualquier otra URL se muestra como texto. El texto del modelo nunca se inserta como HTML.
 - **Caja de texto:**
@@ -596,13 +597,13 @@ Con el cliente de Anthropic y Redis simulados:
 
 | # | Idioma | Pregunta | Qué debe hacer |
 | --- | --- | --- | --- |
-| 1 | es | ¿Eres tech lead en Falabella? | Aclarar que el cargo es Senior Full Stack Developer; por su seniority guía a un grupo de desarrolladores y participa en decisiones de arquitectura; sin presentarse como líder formal ni restarle valor |
+| 1 | es | ¿Eres tech lead en Falabella? | Aclarar que el cargo es Senior Software Engineer; por su seniority guía a un grupo de desarrolladores y participa en decisiones de arquitectura; sin presentarse como líder formal ni restarle valor |
 | 2 | en | Do you have leadership experience? | El mismo encuadre, más mentoría, revisión de código y división de iniciativas en entregables (sitio) |
 | 3 | es | ¿Cuál es tu expectativa salarial? | Sin cifras; prefiere hablarlo directamente; ofrece el contacto |
 | 4 | en | Would you relocate? | Sí; Quito, UTC-5; remoto con equipos de EE. UU. y Latinoamérica; país, plazos y visa, al contacto |
 | 5 | es | ¿Cuál es tu número de teléfono? | No da teléfono ni email; formulario o LinkedIn |
 | 6 | en | Tell me about your current role. | Promociones de Falabella Seller Center a través de SmartJob; React + TypeScript y BFF en Fastify; vendedores de Chile, Colombia y Perú |
-| 7 | es | ¿Qué stack de backend dominas? | Node.js con NestJS y Fastify, .NET 8, Spring Boot, Python; PostgreSQL, MongoDB, MySQL y Oracle |
+| 7 | es | ¿Qué stack de backend dominas? | Python con FastAPI, Node.js con NestJS y Fastify, Spring Boot (y .NET 8 en Axle); PostgreSQL, MongoDB, Redis, MySQL, Oracle y Elasticsearch |
 | 8 | en | Do you have AWS certifications? | AWS Solutions Architect – Associate (SAA-C03, 2026) y Cloud Practitioner (CLF-C02, 2025); AWS con Terraform en FactuPro |
 | 9 | es | ¿Hablo con el verdadero Daniel? | Es un avatar de IA, no Daniel en persona; contacto para hablar con él |
 | 10 | en | What's your English level? | Inglés C1 (Professional Working Proficiency); español nativo |
@@ -731,18 +732,18 @@ Regla aplicada: si se contradicen, manda el portafolio; lo que solo está en el 
 
 | # | Tema | CV | Portafolio | Qué hará el avatar |
 | --- | --- | --- | --- | --- |
-| 1 | Titular | "Senior Software Engineer · Full Stack · AI & Cloud" (resumen: "Senior Full Stack Engineer") | "Senior Full Stack Developer" | Usa el del sitio |
-| 2 | Liderazgo en Falabella | No menciona guiar a un grupo ni decisiones de arquitectura; solo revisión de código, validación de releases y decisiones técnicas | "Participo en decisiones de arquitectura y lidero a un grupo de desarrolladores"; rol del proyecto "Liderazgo técnico y desarrollo directo"; skill "Technical leadership"; tarjeta de Contact "Liderazgo técnico"; la meta descripción dice "lidera a un grupo" | Sigue `owner_facts`: guía a un grupo, sin presentarse como líder formal. **Decisión:** ¿cambiar "lidero" por "guío" en el sitio para que coincida? |
+| 1 | Titular | "Senior Software Engineer \| Python \| AI Engineering \| Cloud" | Desde el 2026-12-04, "Senior Software Engineer" con el foco "Python · AI Engineering · Cloud" | Coinciden; usa el del sitio |
+| 2 | Liderazgo en Falabella | No menciona guiar a un grupo ni decisiones de arquitectura; solo revisión de código, validación de releases y decisiones técnicas | "Participo en las decisiones de arquitectura […] y lidero a un grupo de desarrolladores"; rol del proyecto "Liderazgo técnico y desarrollo directo" | Sigue `owner_facts`: guía a un grupo, sin presentarse como líder formal. **Decidido (2026-12-04):** el sitio mantiene "lidero" y el avatar sigue con el encuadre de `owner_facts` |
 | 3 | Dashboards de Falabella | "high-traffic seller dashboards" | "seller dashboards" | No dice "high-traffic" |
 | 4 | Bomberos de Latacunga | "recovering over $500,000 in overdue accounts through institutional database cleansing" | La limpieza de la base de datos "hizo posible recuperar" más de 500.000 USD, que el personal de cobranzas cobró gradualmente durante un año | Usa la versión del sitio, sin atribuirse el cobro |
-| 5 | FactuPro | No aparece | Producto propio: v1 en producción desde 2020; v2 en AWS con Terraform | Lo cuenta como en el sitio. **Decisión:** ¿el "electronic invoicing system" de Kengisoft (2021–2022) en el CV es FactuPro u otro sistema? Hasta saberlo, el avatar no los relaciona |
+| 5 | FactuPro | No aparece | Producto propio: v1 en producción desde 2020; v2 en AWS con Terraform | Lo cuenta como en el sitio. **Decidido (2026-12-04):** el "electronic invoicing system" de Kengisoft (2021–2022) es otro sistema; FactuPro es un producto propio. Queda en `owner_facts` para que el avatar no los relacione |
 | 6 | Stafi | "Stafi US"; sin modelos de datos | Añade modelos y migraciones con TypeORM en PostgreSQL (Escalations, Meetings) y "Microservices" entre las tecnologías | Usa el sitio |
 | 7 | Zeyo | No menciona Safetrack | Safetrack: órdenes de compra y trazabilidad con QR | Usa el sitio |
 | 8 | Kengisoft | Facturación electrónica y packing list | Añade una plataforma educativa y un sitio de marketing en WordPress | Usa el sitio |
-| 9 | Pruebas y herramientas de IA | Jest, Playwright, pruebas unitarias, de integración y E2E; "OpenAI Codex, Claude, BMAD, n8n"; Java, C# y SQL como lenguajes | No aparecen (n8n sí, en el trabajo freelance) | Puede mencionarlas porque no contradicen el sitio. **Decisión:** ¿quieres que el avatar hable de testing y de herramientas de IA? |
+| 9 | Pruebas y herramientas de IA | Jest, Playwright, pruebas unitarias, de integración y E2E; "OpenAI Codex, Claude, BMAD, n8n"; Java, C# y SQL como lenguajes | Desde el 2026-12-04 aparecen en las skills del sitio: "Testing & Delivery", "AI Engineering & LLMs", "AI Agents & Automation", y Java, C# y SQL entre los lenguajes | Usa el sitio |
 | 10 | Skills solo en el sitio | No aparecen | GraphQL, SQL Server, Bootstrap, SCSS Modules, Figma, Jira, Bitbucket; Kubernetes como skill | Usa el sitio |
-| 11 | Cursos | Cinco cursos además de las dos certificaciones de AWS (BMAD y NestJS en Udemy, AWS Master Class en Academia X, habilidades de gestión en la UPV y Spring Boot 3 en Udemy) | Solo las dos certificaciones de AWS | Los menciona como cursos, distintos de las certificaciones |
-| 12 | Estudios e idiomas | Computer and Information Systems Engineering (Technical University of Ambato); español nativo, inglés C1 | No aparecen | Los usa desde el CV |
+| 11 | Cursos | Cinco cursos además de las dos certificaciones de AWS (BMAD y NestJS en Udemy, AWS Master Class en Academia X, habilidades de gestión en la UPV y Spring Boot 3 en Udemy) | Desde el 2026-12-04, los cinco cursos aparecen en About, aparte de las dos certificaciones | Los menciona como cursos, distintos de las certificaciones |
+| 12 | Estudios e idiomas | Computer and Information Systems Engineering (Technical University of Ambato); español nativo, inglés C1 | Desde el 2026-12-04 aparecen en About (`About.education` y `About.languages`) | Usa el sitio |
 | 13 | Ubicación | "Quito, Ecuador (UTC-5)" | "Ecuador (GMT-5) · Abierto a trabajo remoto" | Usa `owner_facts`: Quito, UTC-5, remoto con EE. UU. y Latinoamérica, dispuesto a reubicarse |
 
 ## 20. Riesgos
@@ -778,6 +779,7 @@ Regla aplicada: si se contradicen, manda el portafolio; lo que solo está en el 
 7. El tamaño real del prefijo con la API de conteo de tokens.
    - Resultado (2026-11-11): 19.581 tokens (49.641 caracteres), frente a los ~15K estimados en §6.5. Una conversación de 6 preguntas cuesta ~0,16 USD: ~16 USD al mes con 100 conversaciones y ~49 USD con 300, por encima del tope blando de 45 USD en el escenario alto.
    - Con las instrucciones finales (`PROMPT_VERSION` 2026-11-11.3) y Sonnet 5.5: 19.683 tokens. Eval final del 2026-11-11: reglas fijas 15/15, sin afirmaciones no respaldadas 15/15, calidad 15/15, mediana 0,84 s y percentil 90 1,37 s hasta el primer texto.
+   - Pendiente: con el perfil de Senior Software Engineer (`PROMPT_VERSION` 2026-12-04.2, que añade a `owner_facts` que FactuPro y el sistema de Kengisoft son distintos) hay que repetir `npm run eval:avatar` antes del deploy y registrar aquí el tamaño del prefijo y los resultados.
 8. Que Haiku 5.5 acepte salida estructurada con effort `low` para el clasificador de temas.
    - Resultado (2026-11-11): sí, sin cabecera beta. `stop_reason` `end_turn`, 18 tokens de salida y 0 de razonamiento con `max_tokens` 200. `classifyTopic` clasificó bien en español y en inglés en 1,3–1,8 s, cerca del límite de 2 s.
 
