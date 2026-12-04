@@ -6,6 +6,10 @@ describe('prompt', () => {
     expect(SYSTEM_PROMPT).toMatch(
       /<owner_facts>[\s\S]*Senior Software Engineer, not Tech Lead[\s\S]*<\/owner_facts>/
     ));
+  it('keeps FactuPro apart from the Kengisoft invoicing system as an owner fact', () =>
+    expect(SYSTEM_PROMPT).toMatch(
+      /<owner_facts>[\s\S]*FactuPro is my own product[\s\S]*Kengisoft[\s\S]*<\/owner_facts>/
+    ));
   it('puts the instructions before the profile', () =>
     expect(SYSTEM_PROMPT.indexOf('<rules>')).toBeLessThan(
       SYSTEM_PROMPT.indexOf('<site lang="en">')
