@@ -27,7 +27,7 @@ export default function SuggestedQuestions({onPick}: SuggestedQuestionsProps) {
             <button
               type="button"
               onClick={() => onPick(t(`suggestions.${key}`))}
-              className="rounded-full border border-border bg-card/60 px-3 py-1.5 text-left text-sm text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="rounded-full border border-border bg-card/60 px-3 py-1.5 text-left text-xs text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               {t(`suggestions.${key}`)}
             </button>

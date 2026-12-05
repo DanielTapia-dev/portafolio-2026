@@ -43,3 +43,6 @@ next-env.d.ts
 
 # avatar eval and local checks
 /evals/avatar/results/
+
+# Brainstorming mockups
+.superpowers/

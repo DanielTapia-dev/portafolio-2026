@@ -35,7 +35,20 @@ function isErrorBody(value: unknown): value is ErrorBody {
   );
 }
 
-export function useAvatarSession(locale: AvatarLocale) {
+// Optional listener for the answer text as it streams in, e.g. a video avatar
+// that speaks it. Each call to onStart is followed by onEnd or onCancel.
+export type SpeechSink = {
+  onStart(): void;
+  onDelta(text: string): void;
+  onEnd(): void;
+  onCancel(): void;
+};
+
+export function useAvatarSession(locale: AvatarLocale, speech?: SpeechSink) {
+  const speechRef = useRef(speech);
+  useEffect(() => {
+    speechRef.current = speech;
+  });
   const [state, rawDispatch] = useReducer(sessionReducer, undefined, () =>
     initialSession(crypto.randomUUID())
   );
@@ -85,7 +98,12 @@ export function useAvatarSession(locale: AvatarLocale) {
       const request = buildRequest(current, text, locale);
       dispatch({type: 'send', turnId: crypto.randomUUID(), question: text});
 
+      let speaking = false;
       const fail = (code: NoticeCode) => {
+        if (speaking) {
+          speaking = false;
+          speechRef.current?.onCancel();
+        }
         if (controller.signal.aborted) return;
         if (code === 'signature') {
           // The history no longer verifies: start a fresh conversation.
@@ -122,6 +140,11 @@ export function useAvatarSession(locale: AvatarLocale) {
             if (controller.signal.aborted) return;
             if (event.type === 'delta') {
               firstDeltaAt ??= performance.now();
+              if (!speaking) {
+                speaking = true;
+                speechRef.current?.onStart();
+              }
+              speechRef.current?.onDelta(event.text);
               dispatch({type: 'delta', text: event.text});
             } else if (event.type === 'done') {
               trackEvent('avatar_question_asked', {
@@ -131,6 +154,10 @@ export function useAvatarSession(locale: AvatarLocale) {
                   (firstDeltaAt ?? performance.now()) - startedAt
                 )
               });
+              if (speaking) {
+                speaking = false;
+                speechRef.current?.onEnd();
+              }
               dispatch({type: 'done', event});
               // done closed the session: report it once, like a rejected send.
               if (event.remaining <= 0) {
@@ -146,6 +173,11 @@ export function useAvatarSession(locale: AvatarLocale) {
         } catch {
           fail('upstream');
         } finally {
+          // An abort (reset or unmount) returns early from the loop.
+          if (speaking) {
+            speaking = false;
+            speechRef.current?.onCancel();
+          }
           if (abortRef.current === controller) busyRef.current = false;
         }
       };

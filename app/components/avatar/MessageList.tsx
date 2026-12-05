@@ -55,13 +55,13 @@ export default function MessageList({turns, busy}: MessageListProps) {
     <div
       ref={containerRef}
       aria-busy={busy}
-      className="space-y-5 px-4 py-5 md:min-h-0 md:flex-1 md:overflow-y-auto md:px-6"
+      className="space-y-4 px-4 py-4 md:min-h-0 md:flex-1 md:overflow-y-auto md:px-6"
     >
       <div className="max-w-[85%] space-y-1">
         <p className="text-xs font-medium text-muted-foreground">
           {t('avatarName')}
         </p>
-        <p className="rounded-2xl rounded-tl-sm border border-border bg-background/60 px-4 py-3 text-foreground">
+        <p className="rounded-2xl rounded-tl-sm border border-border bg-background/60 px-3.5 py-2.5 text-sm leading-relaxed text-foreground">
           {t('greeting')}
         </p>
       </div>
@@ -75,7 +75,7 @@ export default function MessageList({turns, busy}: MessageListProps) {
             <p className="text-xs font-medium text-muted-foreground">
               {t('you')}
             </p>
-            <p className="whitespace-pre-wrap break-words rounded-2xl rounded-tr-sm bg-primary px-4 py-3 text-left text-primary-foreground">
+            <p className="whitespace-pre-wrap break-words rounded-2xl rounded-tr-sm bg-primary px-3.5 py-2.5 text-left text-sm leading-relaxed text-primary-foreground">
               {turn.question}
             </p>
           </div>
@@ -88,12 +88,12 @@ export default function MessageList({turns, busy}: MessageListProps) {
               {answer ? (
                 <p
                   lang={turn.lang ?? undefined}
-                  className="whitespace-pre-wrap break-words rounded-2xl rounded-tl-sm border border-border bg-background/60 px-4 py-3 text-foreground"
+                  className="whitespace-pre-wrap break-words rounded-2xl rounded-tl-sm border border-border bg-background/60 px-3.5 py-2.5 text-sm leading-relaxed text-foreground"
                 >
                   <AnswerText text={answer} />
                 </p>
               ) : (
-                <p className="rounded-2xl rounded-tl-sm border border-border bg-background/60 px-4 py-3 text-muted-foreground animate-pulse motion-reduce:animate-none">
+                <p className="rounded-2xl rounded-tl-sm border border-border bg-background/60 px-3.5 py-2.5 text-sm text-muted-foreground animate-pulse motion-reduce:animate-none">
                   {t('thinking')}
                 </p>
               )}
