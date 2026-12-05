@@ -78,7 +78,7 @@ export default function Composer({
               }
             }}
             // 16px stops iOS Safari from zooming in when the box gets focus.
-            className="w-full resize-none rounded-lg border border-border bg-background/60 px-4 py-3 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full resize-none rounded-lg border border-border bg-background/60 px-3.5 py-2.5 text-base text-foreground md:text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-60"
           />
         </div>
         <button
@@ -86,7 +86,7 @@ export default function Composer({
           disabled={disabled || !text.trim()}
           aria-label={t('send')}
           title={t('send')}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Send size={18} aria-hidden="true" />
         </button>

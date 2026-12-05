@@ -9,7 +9,7 @@ import ContactActions from './ContactActions';
 import Composer from './Composer';
 import MessageList from './MessageList';
 import SuggestedQuestions from './SuggestedQuestions';
-import {useAvatarSession} from './useAvatarSession';
+import {useAvatarSession, type SpeechSink} from './useAvatarSession';
 import type {NoticeCode} from './session-state';
 
 // BotID is started here, not in instrumentation-client.ts, so it loads only
@@ -27,10 +27,10 @@ const KNOWN_NOTICES: readonly NoticeCode[] = [
   'refusal'
 ];
 
-export default function AvatarChat() {
+export default function AvatarChat({speech}: {speech?: SpeechSink} = {}) {
   const t = useTranslations('Ask');
   const locale = useLocale() as AvatarLocale;
-  const {state, send, reset} = useAvatarSession(locale);
+  const {state, send, reset} = useAvatarSession(locale, speech);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   // Set by controls that unmount when clicked (suggestions, New conversation).
   const focusRequestedRef = useRef(false);
@@ -70,7 +70,7 @@ export default function AvatarChat() {
   // Phones: natural height, so the composer can stick to the viewport while the
   // page scrolls. md and up: a fixed-height card with its own scroll.
   return (
-    <section className="flex flex-col rounded-2xl border border-border bg-card md:h-[calc(100dvh-8rem)] md:min-h-[32rem] md:overflow-hidden">
+    <section className="flex flex-col rounded-2xl border border-border bg-card md:h-[min(calc(100dvh-9rem),40rem)] md:min-h-[30rem] md:overflow-hidden">
       <MessageList turns={state.turns} busy={busy} />
 
       <div className="shrink-0 space-y-4 px-4 pb-4 md:max-h-[45%] md:overflow-y-auto md:px-6">
