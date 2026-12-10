@@ -10,11 +10,18 @@ export const dynamic = 'force-dynamic';
 
 const SESSION_TOKEN_URL = 'https://api.anam.ai/v1/auth/session-token';
 
+// Each language has its own clone of Daniel's voice, made from a recording in
+// that language. ANAM_VOICE_ID stays as the fallback for both.
+function voiceFor(locale: AvatarLocale): string | undefined {
+  const perLocale =
+    locale === 'es' ? process.env.ANAM_VOICE_ID_ES : process.env.ANAM_VOICE_ID_EN;
+  return perLocale?.trim() || process.env.ANAM_VOICE_ID?.trim() || undefined;
+}
+
 export async function POST(request: Request) {
   const apiKey = process.env.ANAM_API_KEY?.trim();
   const avatarId = process.env.ANAM_AVATAR_ID?.trim();
-  const voiceId = process.env.ANAM_VOICE_ID?.trim();
-  if (!apiKey || !avatarId || !voiceId) {
+  if (!apiKey || !avatarId) {
     return Response.json({ok: false, code: 'paused'}, {status: 503});
   }
 
@@ -30,6 +37,10 @@ export async function POST(request: Request) {
   const locale: AvatarLocale = AVATAR_LOCALES.includes(requested as AvatarLocale)
     ? (requested as AvatarLocale)
     : 'en';
+  const voiceId = voiceFor(locale);
+  if (!voiceId) {
+    return Response.json({ok: false, code: 'paused'}, {status: 503});
+  }
 
   const response = await fetch(SESSION_TOKEN_URL, {
     method: 'POST',
