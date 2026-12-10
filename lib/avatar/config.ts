@@ -1,6 +1,10 @@
 import {CHAT_LIMITS} from './protocol';
 
-export type AvatarLimits = {sessionQuestions: number; sessionMinutes: number; ipDaily: number; ipPerMinute: number; globalDaily: number};
+export type AvatarLimits = {
+  sessionQuestions: number; sessionMinutes: number; ipDaily: number; ipPerMinute: number; globalDaily: number;
+  // Video avatar sessions per day: each one spends Anam minutes.
+  videoIpDaily: number; videoGlobalDaily: number;
+};
 
 export type AvatarConfig = {
   anthropicApiKey: string; redisUrl: string; redisToken: string; signingSecret: string; enabled: boolean;
@@ -50,6 +54,8 @@ export function readAvatarConfig(rawEnv: Record<string, string | undefined> = pr
       ipDaily: positive(env.AVATAR_IP_DAILY, 40),
       ipPerMinute: positive(env.AVATAR_IP_PER_MINUTE, 6),
       globalDaily: positive(env.AVATAR_GLOBAL_DAILY, 500),
+      videoIpDaily: positive(env.AVATAR_VIDEO_IP_DAILY, 3),
+      videoGlobalDaily: positive(env.AVATAR_VIDEO_GLOBAL_DAILY, 20),
     },
   };
 }

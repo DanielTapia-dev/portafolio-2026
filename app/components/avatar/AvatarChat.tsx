@@ -4,7 +4,12 @@ import {useEffect, useRef} from 'react';
 import {RotateCcw} from 'lucide-react';
 import {initBotId} from 'botid/client/core';
 import {useLocale, useTranslations} from 'next-intl';
-import {CHAT_ENDPOINT, type AvatarLocale} from '@/lib/avatar/protocol';
+import {
+  CHAT_ENDPOINT,
+  VIDEO_SESSION_ENDPOINT,
+  VIDEO_UNAVAILABLE_ENDPOINT,
+  type AvatarLocale
+} from '@/lib/avatar/protocol';
 import ContactActions from './ContactActions';
 import Composer from './Composer';
 import MessageList from './MessageList';
@@ -38,7 +43,13 @@ export default function AvatarChat({speech}: {speech?: SpeechSink} = {}) {
   useEffect(() => {
     if (botIdStarted) return;
     botIdStarted = true;
-    initBotId({protect: [{path: CHAT_ENDPOINT, method: 'POST'}]});
+    initBotId({
+      protect: [
+        {path: CHAT_ENDPOINT, method: 'POST'},
+        {path: VIDEO_SESSION_ENDPOINT, method: 'POST'},
+        {path: VIDEO_UNAVAILABLE_ENDPOINT, method: 'POST'}
+      ]
+    });
   }, []);
 
   // Focus after the render that follows the click: from a blocked state the

@@ -24,7 +24,7 @@ const CONFIG: AvatarConfig = {
   signingSecret: SECRET,
   enabled: true,
   budget: {softUsd: 45, hardUsd: 60, fixedUsd: 0},
-  limits: {sessionQuestions: 20, sessionMinutes: 30, ipDaily: 40, ipPerMinute: 6, globalDaily: 500},
+  limits: {sessionQuestions: 20, sessionMinutes: 30, ipDaily: 40, ipPerMinute: 6, globalDaily: 500, videoIpDaily: 3, videoGlobalDaily: 20},
 };
 
 const USAGE = {input_tokens: 100, output_tokens: 50, cache_creation_input_tokens: 10, cache_read_input_tokens: 20};

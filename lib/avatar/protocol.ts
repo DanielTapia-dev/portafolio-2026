@@ -74,7 +74,27 @@ export type ChatEvent =
   | {type: 'error'; code: StreamErrorCode};
 
 export type ErrorBody = {ok: false; code: PreStreamErrorCode};
-export type StatusBody = {mode: AvatarMode};
+// video is 'unavailable' when the video avatar cannot start: not set up, the
+// text avatar is not in full mode, or Anam recently refused for lack of minutes.
+export type VideoAvailability = 'available' | 'unavailable';
+export type StatusBody = {mode: AvatarMode; video?: VideoAvailability};
 
 export const CHAT_ENDPOINT = '/api/avatar/chat';
 export const STATUS_ENDPOINT = '/api/avatar/status';
+export const VIDEO_SESSION_ENDPOINT = '/api/avatar/video/session';
+export const VIDEO_UNAVAILABLE_ENDPOINT = '/api/avatar/video/unavailable';
+
+// Why the video session route said no. unavailable: no minutes, not set up or
+// over budget; rate_limited: this visitor or the whole site used today's video
+// sessions.
+export type VideoErrorCode = 'bot' | 'rate_limited' | 'unavailable' | 'upstream';
+export const VIDEO_ERROR_STATUS: Record<VideoErrorCode, number> = {
+  bot: 403,
+  rate_limited: 429,
+  unavailable: 503,
+  upstream: 502,
+};
+
+// What Anam said when it refused to start a session, as the browser reports it.
+export const VIDEO_REFUSALS = ['usage_limit', 'spend_cap', 'no_plan'] as const;
+export type VideoRefusal = (typeof VIDEO_REFUSALS)[number];
