@@ -7,7 +7,7 @@ const now = new Date('2026-11-11T12:00:00Z');
 const config: AvatarConfig = {
   anthropicApiKey: 'k', redisUrl: 'https://redis.test', redisToken: 't', signingSecret: 'x'.repeat(32), enabled: true,
   budget: {softUsd: 45, hardUsd: 60, fixedUsd: 0},
-  limits: {sessionQuestions: 20, sessionMinutes: 30, ipDaily: 40, ipPerMinute: 6, globalDaily: 500},
+  limits: {sessionQuestions: 20, sessionMinutes: 30, ipDaily: 40, ipPerMinute: 6, globalDaily: 500, videoIpDaily: 3, videoGlobalDaily: 20},
 };
 
 describe('budget', () => {

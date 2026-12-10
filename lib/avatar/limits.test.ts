@@ -5,7 +5,7 @@ import {Redis} from '@upstash/redis';
 import {checkLimits, clientIp, createLimiters, hashIp, type Limiter, type Limiters} from './limits';
 
 const SECRET = 'test-secret';
-const LIMITS: AvatarLimits = {sessionQuestions: 20, sessionMinutes: 30, ipDaily: 40, ipPerMinute: 6, globalDaily: 500};
+const LIMITS: AvatarLimits = {sessionQuestions: 20, sessionMinutes: 30, ipDaily: 40, ipPerMinute: 6, globalDaily: 500, videoIpDaily: 3, videoGlobalDaily: 20};
 
 // Stand-in for the Lua-backed Ratelimit: one counter per identifier.
 function fakeLimiter(max: number) {
