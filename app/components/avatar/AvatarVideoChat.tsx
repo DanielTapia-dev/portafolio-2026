@@ -9,13 +9,50 @@ import Image from 'next/image';
 import {Loader2, PhoneOff, Video, Volume2, VolumeX} from 'lucide-react';
 import {useLocale, useTranslations} from 'next-intl';
 import type {AnamClient} from '@anam-ai/js-sdk';
+import {
+  STATUS_ENDPOINT,
+  VIDEO_SESSION_ENDPOINT,
+  VIDEO_UNAVAILABLE_ENDPOINT,
+  type VideoRefusal
+} from '@/lib/avatar/protocol';
 import AvatarChat from './AvatarChat';
 import type {SpeechSink} from './useAvatarSession';
 import {startChromaKey} from './chromaKey';
 import {createPhraseBuffer, type PhraseBuffer} from './phrase-buffer';
 
 type TalkStream = ReturnType<AnamClient['createTalkMessageStream']>;
-type VideoStatus = 'idle' | 'connecting' | 'live' | 'ended' | 'error';
+// unavailable: no Anam minutes, not set up or over budget (no button).
+// limited: this visitor used today's video sessions (no button).
+// busy: Anam's only simultaneous session is taken (the button stays).
+type VideoStatus =
+  | 'idle'
+  | 'connecting'
+  | 'live'
+  | 'ended'
+  | 'error'
+  | 'unavailable'
+  | 'limited'
+  | 'busy';
+type NoticeStatus = Exclude<VideoStatus, 'idle' | 'connecting' | 'live'>;
+// Statuses a closing connection must not overwrite with 'ended'.
+const SETTLED: readonly VideoStatus[] = ['error', 'unavailable', 'limited', 'busy'];
+
+// Anam's refusals when starting a session (ClientError codes in its SDK).
+const REFUSALS: Record<string, VideoRefusal> = {
+  CLIENT_ERROR_CODE_USAGE_LIMIT_REACHED: 'usage_limit',
+  CLIENT_ERROR_CODE_SPEND_CAP_REACHED: 'spend_cap',
+  CLIENT_ERROR_CODE_NO_PLAN_FOUND: 'no_plan'
+};
+const BUSY_CODES = [
+  'CLIENT_ERROR_CODE_MAX_CONCURRENT_SESSIONS_REACHED',
+  'CLIENT_ERROR_CODE_SERVICE_BUSY'
+];
+
+class SessionRefused extends Error {
+  constructor(readonly status: NoticeStatus) {
+    super(status);
+  }
+}
 
 const VIDEO_ELEMENT_ID = 'anam-avatar-video';
 
@@ -28,6 +65,11 @@ const COPY = {
     unmute: 'Activar sonido',
     ended: 'El video terminó. Puedes seguir por texto o volver a empezar.',
     error: 'No se pudo iniciar el video. El chat de texto sigue funcionando.',
+    unavailable:
+      'El avatar en video no está disponible en este momento. Puedes seguir conversando por el chat.',
+    limited:
+      'Ya usaste el video las veces permitidas por hoy. Puedes seguir conversando por el chat.',
+    busy: 'El video está ocupado en este momento. Intenta de nuevo en unos minutos o sigue por el chat.',
     hint: 'Escribe tu pregunta a la derecha y te responderé en voz y video.'
   },
   en: {
@@ -38,6 +80,11 @@ const COPY = {
     unmute: 'Unmute',
     ended: 'The video ended. You can keep going by text or start it again.',
     error: "The video couldn't start. The text chat still works.",
+    unavailable:
+      "The video avatar isn't available right now. You can keep talking through the chat.",
+    limited:
+      "You've used the video as many times as allowed today. You can keep talking through the chat.",
+    busy: 'The video is busy right now. Try again in a few minutes or keep going in the chat.',
     hint: "Type your question on the right and I'll answer by voice and video."
   }
 } as const;
@@ -119,6 +166,22 @@ export default function AvatarVideoChat() {
 
   useEffect(() => () => void stop(), [stop]);
 
+  // Say at once when the video cannot start, instead of offering a button
+  // that would fail after a few seconds.
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(STATUS_ENDPOINT, {signal: controller.signal})
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: {video?: string} | null) => {
+        if (body?.video === 'unavailable') {
+          setStatus((current) => (current === 'idle' ? 'unavailable' : current));
+        }
+      })
+      // Keep the button: the session route has the final say.
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
   // Key out the green backdrop while the video plays.
   useEffect(() => {
     if (!playing) return;
@@ -138,14 +201,17 @@ export default function AvatarVideoChat() {
   const start = useCallback(async () => {
     setStatus('connecting');
     try {
-      const response = await fetch('/api/avatar/video/session', {
+      const response = await fetch(VIDEO_SESSION_ENDPOINT, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({locale})
       });
       const body = (await response.json().catch(() => null)) as {
         sessionToken?: string;
+        code?: string;
       } | null;
+      if (body?.code === 'unavailable') throw new SessionRefused('unavailable');
+      if (body?.code === 'rate_limited') throw new SessionRefused('limited');
       if (!response.ok || !body?.sessionToken) throw new Error('session');
 
       // Loaded on demand, so the SDK never weighs on the text-only page.
@@ -163,12 +229,33 @@ export default function AvatarVideoChat() {
         streamRef.current = null;
         phrasesRef.current = null;
         setPlaying(false);
-        setStatus((current) => (current === 'error' ? current : 'ended'));
+        setStatus((current) => (SETTLED.includes(current) ? current : 'ended'));
       });
       await client.streamToVideoElement(VIDEO_ELEMENT_ID);
     } catch (error) {
-      console.warn('anam start', error);
       await stop();
+      if (error instanceof SessionRefused) {
+        setStatus(error.status);
+        return;
+      }
+      const code = (error as {code?: unknown} | null)?.code;
+      const refusal = typeof code === 'string' ? REFUSALS[code] : undefined;
+      if (refusal) {
+        // Anam is out of minutes: tell the server, so other visitors see the
+        // notice at once instead of trying.
+        void fetch(VIDEO_UNAVAILABLE_ENDPOINT, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({reason: refusal})
+        }).catch(() => {});
+        setStatus('unavailable');
+        return;
+      }
+      if (typeof code === 'string' && BUSY_CODES.includes(code)) {
+        setStatus('busy');
+        return;
+      }
+      console.warn('anam start', error);
       setStatus('error');
     }
   }, [enqueue, locale, stop, t]);
@@ -218,19 +305,22 @@ export default function AvatarVideoChat() {
                 </p>
               ) : (
                 <>
-                  {(status === 'ended' || status === 'error') && (
-                    <p className="max-w-sm text-sm text-muted-foreground">
-                      {status === 'ended' ? copy.ended : copy.error}
+                  {status !== 'idle' && status !== 'live' && (
+                    <p role="status" className="max-w-sm text-sm text-muted-foreground">
+                      {copy[status]}
                     </p>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => void start()}
-                    className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  >
-                    <Video size={16} aria-hidden="true" />
-                    {copy.start}
-                  </button>
+                  {/* No button when trying again today cannot work. */}
+                  {status !== 'unavailable' && status !== 'limited' && (
+                    <button
+                      type="button"
+                      onClick={() => void start()}
+                      className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                      <Video size={16} aria-hidden="true" />
+                      {copy.start}
+                    </button>
+                  )}
                 </>
               )}
             </div>
