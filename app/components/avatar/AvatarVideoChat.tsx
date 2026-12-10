@@ -12,6 +12,7 @@ import type {AnamClient} from '@anam-ai/js-sdk';
 import AvatarChat from './AvatarChat';
 import type {SpeechSink} from './useAvatarSession';
 import {startChromaKey} from './chromaKey';
+import {createPhraseBuffer, type PhraseBuffer} from './phrase-buffer';
 
 type TalkStream = ReturnType<AnamClient['createTalkMessageStream']>;
 type VideoStatus = 'idle' | 'connecting' | 'live' | 'ended' | 'error';
@@ -53,6 +54,8 @@ export default function AvatarVideoChat() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const clientRef = useRef<AnamClient | null>(null);
   const streamRef = useRef<TalkStream | null>(null);
+  // Whole phrases, not raw fragments, go to the voice (see phrase-buffer.ts).
+  const phrasesRef = useRef<PhraseBuffer | null>(null);
   // Chunks must reach Anam in order, so each one waits for the previous.
   const queueRef = useRef<Promise<void>>(Promise.resolve());
   const statusRef = useRef<VideoStatus>('idle');
@@ -66,6 +69,8 @@ export default function AvatarVideoChat() {
 
   const interrupt = useCallback(() => {
     streamRef.current = null;
+    phrasesRef.current?.clear();
+    phrasesRef.current = null;
     try {
       clientRef.current?.interruptPersona();
     } catch {
@@ -81,15 +86,18 @@ export default function AvatarVideoChat() {
         if (streamRef.current) interrupt();
         const stream = client.createTalkMessageStream();
         streamRef.current = stream;
+        phrasesRef.current = createPhraseBuffer((phrase) =>
+          enqueue(() => stream.streamMessageChunk(phrase, false))
+        );
       },
       onDelta(text) {
-        const stream = streamRef.current;
-        if (!stream) return;
-        enqueue(() => stream.streamMessageChunk(text, false));
+        phrasesRef.current?.push(text);
       },
       onEnd() {
         const stream = streamRef.current;
         if (!stream) return;
+        phrasesRef.current?.flush();
+        phrasesRef.current = null;
         streamRef.current = null;
         enqueue(() => stream.endMessage());
       },
@@ -104,6 +112,7 @@ export default function AvatarVideoChat() {
     const client = clientRef.current;
     clientRef.current = null;
     streamRef.current = null;
+    phrasesRef.current = null;
     setPlaying(false);
     if (client) await client.stopStreaming().catch(() => {});
   }, []);
@@ -152,6 +161,7 @@ export default function AvatarVideoChat() {
       client.addListener(AnamEvent.CONNECTION_CLOSED, () => {
         clientRef.current = null;
         streamRef.current = null;
+        phrasesRef.current = null;
         setPlaying(false);
         setStatus((current) => (current === 'error' ? current : 'ended'));
       });
